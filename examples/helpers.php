@@ -56,12 +56,41 @@ function tcLibFont(string $file, string $dir): string
 }
 
 /**
+ * The character the current font of $pdf maps to each glyph (the lowest code point, when several map to one glyph),
+ * read once per font.
+ *
+ * @return array<int, int> glyph index => code point
+ */
+function glyphCharacters(\Com\Tecnick\Pdf\Tcpdf $pdf, string $key): array
+{
+    /** @var array<string, array<int, int>> $maps */
+    static $maps = [];
+    if (!isset($maps[$key])) {
+        $map = [];
+        $data = $pdf->font->getFont($key);
+        $ords = array_keys($data['cw'] + ($data['ctgu'] ?? []));
+        sort($ords);
+        foreach ($ords as $ord) {
+            $gid = $pdf->font->getGidForOrd((int) $ord);
+            if ($gid > 0 && !isset($map[$gid])) {
+                $map[$gid] = (int) $ord;
+            }
+        }
+        $maps[$key] = $map;
+    }
+
+    return $maps[$key];
+}
+
+/**
  * PDF content that draws a run of shaped glyphs (glyphRun()) with the current font of $pdf, at $x and the baseline $y
  * (tc-lib-pdf's user units), with tc-lib-pdf's public API only. Each glyph is placed where the shaper put it (its own
  * Td, so the widths the PDF declares for the glyphs do not matter), and is recorded with the font so that it is kept in
- * the subset with its characters in the ToUnicode map: the characters of its cluster for the first glyph of a cluster,
- * U+200B (zero width space) for the others, which have none of their own. The run's text, in reading order, is its
- * /ActualText, which PDF readers use for search and copy.
+ * the subset with its characters in the ToUnicode map: the characters of its cluster for the first glyph of a cluster;
+ * for the others, which bring no text, the character the font maps to the glyph (glyphCharacters()), or U+200B (zero
+ * width space) when none does. The code of a glyph then keeps its character and its width when tc-lib-pdf's own text
+ * functions use the same glyph in the same font. The run's text, in reading order, is its /ActualText, which PDF readers
+ * use for search and copy.
  *
  * @param list<array{gid: int, xadv: int, xoff: int, yoff: int, text?: list<int>}> $glyphs
  */
@@ -81,8 +110,12 @@ function glyphRunContent(
     $ops = '';
     [$pen, $lastX, $lastY] = [0.0, 0.0, 0.0];
     foreach ($glyphs as $glyph) {
-        $chars = ($glyph['text'] ?? []) !== [] ? $glyph['text'] : [0x200B];
-        $code = $pdf->font->addUsedGlyph($font['key'], $glyph['gid'], $chars);
+        $code = $glyph['gid'];
+        if (($glyph['text'] ?? []) !== []) {
+            $code = $pdf->font->addUsedGlyph($font['key'], $code, $glyph['text']);
+        } elseif (!isset($pdf->font->getFont($font['key'])['usedgid'][$code])) {
+            $pdf->font->addUsedGlyph($font['key'], $code, [glyphCharacters($pdf, $font['key'])[$code] ?? 0x200B]);
+        }
         $gx = $pen + ($glyph['xoff'] * $scale);
         $gy = $glyph['yoff'] * $scale;
         $ops .= sprintf("%F %F Td <%04X> Tj\n", $gx - $lastX, $gy - $lastY, $code);

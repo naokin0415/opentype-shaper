@@ -46,8 +46,9 @@ API only, tc-lib-pdf as released. Tested with tc-lib-pdf 8.85.1 (tc-lib-pdf-font
    argument, the text in reading order, becomes the run's /ActualText, which PDF readers use for search and copy.
 
    `glyphRunContent()` uses tc-lib-pdf's public API: `$pdf->font->getCurrentFont()` (the font and its size),
-   `$pdf->font->addUsedGlyph()` (each glyph is kept in the font's subset, with its characters in the ToUnicode map; the
-   glyphs without characters of their own get U+200B, zero width space, as the map needs a text for every glyph), and
+   `$pdf->font->addUsedGlyph()` (each glyph is kept in the font's subset, with its characters in the ToUnicode map; a
+   glyph that brings no text is recorded as the character the font maps to it, so that tc-lib-pdf's own text functions
+   can use the same glyph in the same font, or as U+200B, zero width space, when no character maps to it), and
    `$pdf->toPoints()` / `$pdf->toYPoints()`. It writes each glyph with its own `Td`, at the place the shaper gave it, so
    the widths the PDF declares for the glyphs do not change where they are drawn.
 
