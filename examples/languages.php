@@ -72,12 +72,12 @@ foreach (LANGUAGES as $i => [$english, $native, $file, $lang]) {
     // three columns of thirteen lines
     $x = 12 + (intdiv($i, 13) * 70);
     $y = 14 + (($i % 13) * 8);
-    $label = $pdf->font->insert($pdf->pon, tcLibFont($latin, $fontDir), '', 9);
+    $pdf->font->insert($pdf->pon, tcLibFont($latin, $fontDir), '', 9);
     $shaped = Shaper::forFont($latin)->shape($english);
-    $pdf->page->addContent($label['out'] . $pdf->getGlyphRun(glyphRun($shaped, $english), $x, $y, $shaped['upem'], $english));
-    $font = $pdf->font->insert($pdf->pon, $names[$file], '', 14);
+    $pdf->page->addContent(glyphRunContent($pdf, glyphRun($shaped, $english), $x, $y, $shaped['upem'], $english));
+    $pdf->font->insert($pdf->pon, $names[$file], '', 14);
     $shaped = Shaper::forFont($path)->shape($native, ['bot' => true, 'language' => $lang]);
-    $pdf->page->addContent($font['out'] . $pdf->getGlyphRun(glyphRun($shaped, $native), $x + 24, $y, $shaped['upem'], $native));
+    $pdf->page->addContent(glyphRunContent($pdf, glyphRun($shaped, $native), $x + 24, $y, $shaped['upem'], $native));
 }
 file_put_contents($out, $pdf->getOutPDFString());
 echo "$out\n";

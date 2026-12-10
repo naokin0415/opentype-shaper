@@ -4,20 +4,35 @@
 [![Packagist](https://img.shields.io/packagist/v/tuh/opentype-shaper)](https://packagist.org/packages/tuh/opentype-shaper)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**In short.** Give it text and an OpenType font; it returns the glyphs to draw and where to draw them, as HarfBuzz
-does. Hand these to a PHP library that draws glyphs by their index, such as
-[tc-lib-pdf](https://github.com/tecnickcom/tc-lib-pdf) with its `getGlyphRun()`, and Hindi, Thai, Khmer, Arabic,
-Sinhala, Tibetan and the other complex scripts come out right in the PDF, as searchable text. Pure PHP 8.1 or later
-with mbstring: no native library, no external program.
+**In short.** Give it text and an OpenType font; it returns the glyphs to draw and where to draw them, as HarfBuzz does.
+Hand these to a PHP library that draws glyphs by their index, such as
+[tc-lib-pdf](https://github.com/tecnickcom/tc-lib-pdf) (a small helper writes them with its public API), and Hindi,
+Thai, Khmer, Arabic, Sinhala, Tibetan and the other complex scripts come out right in the PDF, as searchable text. Pure
+PHP 8.1 or later with mbstring: no native library, no external program.
 
 ```php
-$shaped = Shaper::forFont('NotoSansDevanagari-Regular.ttf')->shape('हिन्दी');
+use OpenTypeShaper\Shaper;
+
+$font = 'NotoSansDevanagari-Regular.ttf';
+$text = 'हिन्दी';
+
+// tc-lib-pdf: the font, imported to be drawn by glyph index (tcLibFont() and the others: examples/helpers.php)
+define('K_PATH_FONTS', '/path/to/converted-fonts/');
+$pdf = new \Com\Tecnick\Pdf\Tcpdf();
+$pdf->addPage();
+$pdf->page->addContent($pdf->font->insert($pdf->pon, tcLibFont($font, K_PATH_FONTS), '', 18)['out']);
+
+// opentype-shaper: which glyphs to draw, and where
+$shaped = Shaper::forFont($font)->shape($text);
 // $shaped['glyphs'] = [[glyph id, x offset, y offset, x advance, cluster], ...], in font units
-$pdf->page->addContent($pdf->getGlyphRun(glyphRun($shaped, 'हिन्दी'), 20, 40, $shaped['upem'], 'हिन्दी'));
+
+// glyphRunContent(): writes them as PDF content with tc-lib-pdf's public API, with the text for search and copy
+$pdf->page->addContent(glyphRunContent($pdf, glyphRun($shaped, $text), 20, 40, $shaped['upem'], $text));
 ```
 
-`glyphRun()` is in [examples/helpers.php](examples/helpers.php); [docs/TC-LIB-PDF.md](docs/TC-LIB-PDF.md) has the
-complete example.
+`tcLibFont()`, `glyphRun()` and `glyphRunContent()` are small helpers of the examples (tc-lib-pdf as released, tested
+with tc-lib-pdf 8.85.1), not part of this library. [docs/TC-LIB-PDF.md](docs/TC-LIB-PDF.md) explains each step, and
+[examples/tc-lib-pdf.php](examples/tc-lib-pdf.php) is the complete example.
 
 **What it is for.** Many writing systems cannot be printed by placing one glyph per character: in Hindi, Thai, Khmer,
 Arabic or Sinhala, letters join, change shape, combine into new forms and are reordered, and the font holds the rules
@@ -26,7 +41,8 @@ PHP have no such step, so PDFs made with them show these languages broken. This 
 plain PHP, so that a PHP application can draw any of these languages correctly in a PDF (or in an image, with a drawing
 library that draws glyphs by their index).
 
-![The names of 39 languages in their own scripts, shaped by this library and drawn by tc-lib-pdf](docs/images/languages.png)
+![The names of 39 languages in their own scripts, shaped by this library and drawn by
+tc-lib-pdf](docs/images/languages.png)
 
 *Drawn by [examples/languages.php](examples/languages.php) with tc-lib-pdf, Noto and DejaVu fonts.*
 
@@ -54,17 +70,18 @@ See *Using it in a PDF*.
 
 - **No PHP extension** beyond mbstring and PCRE, **no FFI, no external program, no native library**, and no
   platform-specific code (tested on Linux; docs/ENVIRONMENTS.md describes how to check another build, e.g. on Windows).
-- **Results identical to HarfBuzz 12.3.2's OpenType shaper** — glyphs, positions, and clusters — for **222 of 226 fonts**
-  (109,057 comparisons over 83 scripts): Noto Sans/Serif for each script, Google Fonts families from many foundries, and
-  right-to-left fonts (Arabic, Urdu Nastaliq, Hebrew, Syriac); including fonts with old-style script tags (`deva`,
-  `telu`, ...), duplicate kerning pairs, and alternates called from `rclt`. The other 4 fonts contain Apple AAT tables
-  (`morx`), which HarfBuzz uses instead of OpenType; this library uses OpenType only.
-- **HarfBuzz's own tests**: 4,755 of the 4,763 runnable cases identical; the 8 others are AAT fonts and the `rand` feature.
-- **Also identical with invisible characters**: ZWJ, ZWNJ, CGJ, soft hyphen, word joiner and variation selectors inserted
-  at random positions into every test string (differences only in the AAT fonts and in one Myanmar sequence, see Known
-  differences); for the same fonts without GPOS or without GDEF; for Indic fonts with Indic3 tags; and for variation
-  sequences (cmap format 14), reverse chaining substitution, Thai PUA fallback, fonts without a dotted circle, missing
-  space characters, and invalid lookup types and formats.
+- **Results identical to HarfBuzz 12.3.2's OpenType shaper** — glyphs, positions, and clusters — for **222 of 226
+  fonts** (109,057 comparisons over 83 scripts): Noto Sans/Serif for each script, Google Fonts families from many
+  foundries, and right-to-left fonts (Arabic, Urdu Nastaliq, Hebrew, Syriac); including fonts with old-style script tags
+  (`deva`, `telu`, ...), duplicate kerning pairs, and alternates called from `rclt`. The other 4 fonts contain Apple AAT
+  tables (`morx`), which HarfBuzz uses instead of OpenType; this library uses OpenType only.
+- **HarfBuzz's own tests**: 4,755 of the 4,763 runnable cases identical; the 8 others are AAT fonts and the `rand`
+  feature.
+- **Also identical with invisible characters**: ZWJ, ZWNJ, CGJ, soft hyphen, word joiner and variation selectors
+  inserted at random positions into every test string (differences only in the AAT fonts and in one Myanmar sequence,
+  see Known differences); for the same fonts without GPOS or without GDEF; for Indic fonts with Indic3 tags; and for
+  variation sequences (cmap format 14), reverse chaining substitution, Thai PUA fallback, fonts without a dotted circle,
+  missing space characters, and invalid lookup types and formats.
 - **Robust against broken fonts**: truncated or corrupt fonts raise a `RuntimeException` (reads are bounds-checked;
   nesting, operations and buffer growth are limited as in HarfBuzz), with no PHP warnings and no endless work.
 - **Also identical on 69,182 targeted cases** (tools/targeted), among them test fonts made for paths no corpus font
@@ -174,9 +191,10 @@ foreach ($marathi['glyphs'] as [$gid, $dx, $dy, $advance, $cluster]) {
 
 ## Using it in a PDF
 Embed the font as a CID font whose character codes are glyph ids (Identity-H), and draw each glyph at the position the
-shaper gives. `$shaper->glyphTexts()` gives the characters each glyph stands for (for the ToUnicode map, so that the text
-can be searched and copied); the advance widths of the glyphs (/W) are the font's own (hmtx). docs/TC-LIB-PDF.md shows
-how with [tc-lib-pdf](https://github.com/tecnickcom/tc-lib-pdf), with a complete example (`examples/tc-lib-pdf.php`).
+shaper gives. `$shaper->glyphTexts()` gives the characters each glyph stands for (for the ToUnicode map, so that the
+text can be searched and copied); the advance widths of the glyphs (/W) are the font's own (hmtx). docs/TC-LIB-PDF.md
+shows how with [tc-lib-pdf](https://github.com/tecnickcom/tc-lib-pdf), with a complete example
+(`examples/tc-lib-pdf.php`).
 
 ## Tests
 ```
@@ -184,8 +202,8 @@ composer install
 composer test
 ```
 `tests/fixtures/*.json` hold texts and HarfBuzz's results for the fonts in `tests/fixtures/fonts` (subsets of Noto and
-Google Fonts, and fonts modified to reach rare code paths; see `tests/fixtures/fonts/FONTS.md`).
-Fixtures for each fixed difference fail on the code before the fix. tests/README.md describes each test and how to add a case.
+Google Fonts, and fonts modified to reach rare code paths; see `tests/fixtures/fonts/FONTS.md`). Fixtures for each fixed
+difference fail on the code before the fix. tests/README.md describes each test and how to add a case.
 
 The comparison with HarfBuzz on full fonts is in `tools/` (tools/README.md lists every tool):
 ```
@@ -193,9 +211,9 @@ php tools/fetch-fonts.php fonts/             # the fonts of tools/fonts.tsv (pin
 php tools/compare.php fonts/                 # every string of tools/corpus/<script>.json in the fonts of its script
 php tools/compare.php fonts/ --fuzz=2 --seed=2027 --show=3   # with invisible characters inserted at random
 ```
-`tools/known-differences.tsv` lists the fonts with expected differences; the exit status is 1 for any other.
-To add texts or check against another HarfBuzz version, add `{"text": "...", "glyphs": []}` entries and run
-`php tools/make-fixtures.php` (needs the PHP FFI extension and libharfbuzz; FFI is allowed in the CLI with PHP's defaults).
+`tools/known-differences.tsv` lists the fonts with expected differences; the exit status is 1 for any other. To add
+texts or check against another HarfBuzz version, add `{"text": "...", "glyphs": []}` entries and run `php
+tools/make-fixtures.php` (needs the PHP FFI extension and libharfbuzz; FFI is allowed in the CLI with PHP's defaults).
 
 ## Font collections
 
@@ -231,13 +249,13 @@ About 3–13 ms per 100 characters (PHP 8.3), depending on the script and font. 
 | Vertical text, user features (turning features on or off) | no |
 
 ## HarfBuzz compiled to PHP: checking on your own fonts
-`wasm/harfbuzz.php` is HarfBuzz 12.3.2 itself (the version this library's own shapers follow), built for WebAssembly (`wasm/build-harfbuzz.sh`, `wasm/harfbuzz.wasm`) and translated to PHP source by
-`tools/wasm2php.php` (a compiler from WebAssembly to PHP: one PHP function per WebAssembly function; it reads the
-WebAssembly with the decoder of `wasm/waddiwasi`). It runs on PHP 8.1 or later, 64-bit, with no extension, about 3 to 13
-ms per line (about 6 times as long as this library; loading the 6 MB file takes 0.25 s, 0.02 s with OPcache, which needs
-about 27 MB of its memory). Every memory access is
-bounds-checked (a bad pointer is a WebAssembly trap, i.e. an exception, never a write past the memory). The class
-`OpenTypeShaper\Wasm\HarfBuzzCompiled` calls it; the verification compares this library with it.
+`wasm/harfbuzz.php` is HarfBuzz 12.3.2 itself (the version this library's own shapers follow), built for WebAssembly
+(`wasm/build-harfbuzz.sh`, `wasm/harfbuzz.wasm`) and translated to PHP source by `tools/wasm2php.php` (a compiler from
+WebAssembly to PHP: one PHP function per WebAssembly function; it reads the WebAssembly with the decoder of
+`wasm/waddiwasi`). It runs on PHP 8.1 or later, 64-bit, with no extension, about 3 to 13 ms per line (about 6 times as
+long as this library; loading the 6 MB file takes 0.25 s, 0.02 s with OPcache, which needs about 27 MB of its memory).
+Every memory access is bounds-checked (a bad pointer is a WebAssembly trap, i.e. an exception, never a write past the
+memory). The class `OpenTypeShaper\Wasm\HarfBuzzCompiled` calls it; the verification compares this library with it.
 
 It is not in this library's releases, and this library does not need it: a git checkout of this repository has it
 (`wasm/harfbuzz.php` and the class in `packages/harfbuzz/src`, loaded by `tests/bootstrap.php` or the autoloader of
@@ -261,8 +279,9 @@ $result = $withHarfBuzz && Shaper::needsHarfBuzz($font)
 ## Verification and following HarfBuzz
 
 The tools and tests are in this repository, not in the library's release archive (`tools/make-dist.sh` also makes
-`opentype-shaper-tools-<version>.tar.gz`, which unpacks over the library). `tools/harfbuzz/side.php <Class::method>` shows a method beside its HarfBuzz functions
-(HB_SRC: the HarfBuzz source), and `docs/HARFBUZZ_MAP.md` maps them function by function.
+`opentype-shaper-tools-<version>.tar.gz`, which unpacks over the library). `tools/harfbuzz/side.php <Class::method>`
+shows a method beside its HarfBuzz functions (HB_SRC: the HarfBuzz source), and `docs/HARFBUZZ_MAP.md` maps them
+function by function.
 
 `tools/verify/verify-all.sh` runs every check against HarfBuzz compiled to PHP (unit tests, HarfBuzz's own tests, all
 fonts, PHP warnings, malformed fonts and hostile text for both engines); run it after every change (`HB_SRC`,
