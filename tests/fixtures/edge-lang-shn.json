@@ -1,0 +1,17 @@
+{
+  "script": "edge-lang-shn",
+  "font": "fonts/edge-lang-shn.ttf",
+  "font_source": "NotoSansMyanmar-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Shan (language shn: LangSys SHN)",
+  "language": "shn",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ၵ","glyphs":[[101,0,0,667,0]]},
+    {"text":"ၶ","glyphs":[[102,0,0,672,0]]},
+    {"text":"ၷ","glyphs":[[103,0,0,674,0]]},
+    {"text":"ႁ","glyphs":[[113,0,0,653,0]]},
+    {"text":"ၵႂ်","glyphs":[[101,0,0,667,0],[114,-85,0,0,0],[347,-30,0,0,0]]},
+    {"text":"ႈ","glyphs":[[354,0,0,594,0],[120,0,0,346,0]]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "script": "mlym-context-syllables",
+  "font": "fonts/mlym-context-syllables.ttf",
+  "font_source": "Chilanka (Google Fonts), subset (SIL Open Font License)",
+  "note": "Cluster merges across syllables",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 2048,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"്ര͏്ഘൌ","glyphs":[[12,0,0,615,0],[11,0,0,1131,0],[1,0,0,0,0],[11,0,0,1131,0],[6,0,0,176,0],[3,0,0,2692,11],[5,0,0,2648,11]]},
+    {"text":"്ര്ഘൌ","glyphs":[[11,0,0,1131,0],[6,0,0,176,0],[4,0,0,1393,3],[6,0,0,176,3],[3,0,0,2692,9],[5,0,0,2648,9]]},
+    {"text":"ര͏്ഘ","glyphs":[[4,0,0,1393,0],[1,0,0,0,0],[11,0,0,1131,0],[6,0,0,176,0],[3,0,0,2692,8]]},
+    {"text":"ക്ര͏്ഘൌ","glyphs":[[15,0,0,1924,0],[1,0,0,0,0],[11,0,0,1131,0],[6,0,0,176,0],[3,0,0,2692,14],[5,0,0,2648,14]]}
+  ]
+}

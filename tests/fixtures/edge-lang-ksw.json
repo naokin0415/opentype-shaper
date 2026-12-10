@@ -1,0 +1,17 @@
+{
+  "script": "edge-lang-ksw",
+  "font": "fonts/edge-lang-ksw.ttf",
+  "font_source": "NotoSansMyanmar-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "S'gaw Karen (language ksw: LangSys KSW)",
+  "language": "ksw",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ၡ","glyphs":[[81,0,0,689,0]]},
+    {"text":"ၥ","glyphs":[[85,0,0,667,0]]},
+    {"text":"ၦ","glyphs":[[86,0,0,653,0]]},
+    {"text":"ကၢ","glyphs":[[2,0,0,1124,0],[82,0,0,336,0]]},
+    {"text":"ၡၢ်","glyphs":[[81,0,0,689,0],[82,0,0,336,0],[347,171,0,0,0]]},
+    {"text":"ၦၤ","glyphs":[[86,0,0,653,0],[84,0,0,401,0]]}
+  ]
+}

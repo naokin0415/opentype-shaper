@@ -1,0 +1,17 @@
+{
+  "script": "deva-ctx-f2",
+  "font": "fonts/deva-ctx-f2.ttf",
+  "font_source": "Noto Sans Devanagari, modified: reph as a format 2 contextual lookup (SIL Open Font License)",
+  "note": "Synthetic font for a rare branch",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"र्क","glyphs":[[7,0,0,0,0],[8,0,0,0,0],[3,0,0,768,6]]},
+    {"text":"र्कि","glyphs":[[7,0,0,0,0],[8,0,0,0,0],[2,0,0,259,6],[3,0,0,768,6]]},
+    {"text":"कर्म","glyphs":[[3,0,0,768,0],[7,-208,0,0,3],[8,-221,0,0,3],[5,0,0,598,9]]},
+    {"text":"क्क","glyphs":[[4,0,0,818,0],[3,0,0,768,6]]},
+    {"text":"र्","glyphs":[[6,0,0,409,0],[8,0,0,0,0]]},
+    {"text":"रक","glyphs":[[6,0,0,409,0],[3,0,0,768,3]]}
+  ]
+}

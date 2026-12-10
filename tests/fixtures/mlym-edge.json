@@ -1,0 +1,18 @@
+{
+  "script": "mlym-edge",
+  "font": "fonts/mlym-edge.ttf",
+  "font_source": "Noto Sans Malayalam (subset) (SIL Open Font License)",
+  "note": "Rare branches: forbidden vowel pairs, reph forms, several pre-base vowels, pre-base forms",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"ൎക","glyphs":[[2,0,0,1038,0],[7,-241,154,0,0]]},
+    {"text":"ൎകി","glyphs":[[2,0,0,1038,0],[7,-241,154,0,0],[5,0,0,228,0]]},
+    {"text":"ക്ര","glyphs":[[13,0,0,200,0],[2,0,0,1038,0]]},
+    {"text":"ക്രി","glyphs":[[13,0,0,200,0],[2,0,0,1038,0],[5,0,0,228,0]]},
+    {"text":"ക്ക്ര","glyphs":[[13,0,0,200,0],[14,0,0,1506,0]]},
+    {"text":"ര്ക","glyphs":[[3,0,0,736,0],[6,0,0,0,0],[2,0,0,1038,6]]},
+    {"text":"ക്ഷ്ര","glyphs":[[13,0,0,200,0],[15,0,0,1696,0]]}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "script": "telu-nodotcircle",
+  "font": "fonts/telu-nodotcircle.ttf",
+  "font_source": "Gidugu (Google Fonts), subset; the font has no dotted circle (SIL Open Font License)",
+  "note": "Broken clusters; word start for init after reordering; variation selector in a conjunct",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1124,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"⁠్థ్ఖ","glyphs":[[11,0,0,0,0],[16,0,0,0,0],[7,0,0,697,6],[28,-667,-9,34,6]]},
+    {"text":"్థ్ఖ","glyphs":[[16,0,0,0,0],[7,0,0,697,3],[28,-667,-9,34,3]]},
+    {"text":"్ఙ్మ","glyphs":[[16,0,0,0,0],[3,0,0,685,3],[31,0,0,247,3]]},
+    {"text":"͏్జ్త","glyphs":[[11,0,0,0,0],[16,0,0,0,0],[4,0,0,700,5],[46,-859,18,47,5]]},
+    {"text":"︀్న్ఢ","glyphs":[[11,0,0,0,0],[16,0,0,0,0],[8,0,0,693,6],[20,-646,-30,34,6]]},
+    {"text":"్ర్క","glyphs":[[16,0,0,0,0],[10,0,0,626,3],[25,0,0,417,3]]},
+    {"text":"్కః‌","glyphs":[[16,0,0,0,0],[1,0,0,574,3],[11,0,0,0,3],[17,0,0,348,3]]},
+    {"text":"ిక","glyphs":[[15,0,0,0,0],[1,0,0,574,3]]},
+    {"text":"క ్థ్ఖ","glyphs":[[1,0,0,574,0],[11,0,0,199,3],[16,0,0,0,3],[7,0,0,697,7],[28,-667,-9,34,7]]}
+  ]
+}

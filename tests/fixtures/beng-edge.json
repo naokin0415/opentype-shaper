@@ -1,0 +1,16 @@
+{
+  "script": "beng-edge",
+  "font": "fonts/beng-edge.ttf",
+  "font_source": "Noto Sans Bengali (subset) (SIL Open Font License)",
+  "note": "Rare branches: forbidden vowel pairs, reph forms, several pre-base vowels, pre-base forms",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"কেি","glyphs":[[12,0,0,266,0],[13,0,0,361,0],[7,0,0,807,0]]},
+    {"text":"কিে","glyphs":[[37,0,0,361,0],[12,0,0,266,0],[7,0,0,807,0]]},
+    {"text":"অা","glyphs":[[6,0,0,893,0],[4,0,0,510,0],[11,0,0,266,0]]},
+    {"text":"ক্রি","glyphs":[[34,0,0,266,0],[16,0,0,862,0],[32,-200,0,0,0],[30,-370,0,0,0]]},
+    {"text":"র্কি","glyphs":[[12,0,0,266,0],[15,424,-3,0,0],[7,0,0,807,0],[3,0,0,0,0]]}
+  ]
+}

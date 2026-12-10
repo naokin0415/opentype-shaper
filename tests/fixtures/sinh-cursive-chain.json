@@ -1,0 +1,16 @@
+{
+  "script": "sinh-cursive-chain",
+  "font": "fonts/sinh-cursive-chain.ttf",
+  "font_source": "Noto Sans Sinhala, modified: right-to-left and left-to-right cursive lookups on the same glyphs (SIL Open Font License)",
+  "note": "Synthetic font for a rare branch",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"කග","glyphs":[[2,0,0,500,0],[3,0,-80,910,3]]},
+    {"text":"කගත","glyphs":[[2,0,0,500,0],[3,0,-80,500,3],[4,0,-160,938,6]]},
+    {"text":"කගතන","glyphs":[[2,0,0,500,0],[3,0,-80,500,3],[4,0,-160,500,6],[5,0,-240,967,9]]},
+    {"text":"ක ගත","glyphs":[[2,0,0,1007,0],[1,0,0,390,3],[3,0,0,500,4],[4,0,-80,938,7]]},
+    {"text":"කාගත","glyphs":[[2,0,0,1007,0],[6,0,0,338,0],[3,0,0,500,6],[4,0,-80,938,9]]}
+  ]
+}

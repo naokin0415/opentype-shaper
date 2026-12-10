@@ -1,0 +1,16 @@
+{
+  "script": "thai-nogdef",
+  "font": "fonts/thai-nogdef.ttf",
+  "font_source": "Noto Sans Thai, modified: GDEF table removed (SIL Open Font License)",
+  "note": "Glyph classes synthesized from Unicode",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"กิ่","glyphs":[[16,0,0,600,0],[63,-2,0,0,0],[29,-2,-59,0,0]]},
+    {"text":"ปั้น","glyphs":[[52,0,0,605,0],[31,-1,0,0,0],[34,-188,-40,0,0],[45,0,0,613,9]]},
+    {"text":"น้ำ","glyphs":[[45,0,0,613,0],[0,0,0,0,0],[32,0,0,0,0],[57,0,0,406,0]]},
+    {"text":"สวัสดี","glyphs":[[78,0,0,572,0],[93,0,0,492,3],[30,10,0,0,3],[78,0,0,572,9],[7,0,0,616,12],[65,0,0,0,12]]},
+    {"text":"ab กุ้ง","glyphs":[[0,0,0,600,0],[0,0,0,600,1],[79,0,0,260,2],[16,0,0,600,3],[68,9,0,0,3],[32,-2,0,0,3],[41,0,0,537,12]]}
+  ]
+}

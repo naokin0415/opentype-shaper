@@ -1,0 +1,17 @@
+{
+  "script": "edge-lang-pal-thai",
+  "font": "fonts/edge-lang-pal-thai.ttf",
+  "font_source": "NotoSansThaiLooped-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Pali in Thai script (language pi: LangSys PAL)",
+  "language": "pi",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ญ","glyphs":[[14,0,0,875,0]]},
+    {"text":"ฐ","glyphs":[[20,0,0,546,0]]},
+    {"text":"ญฺ","glyphs":[[14,0,0,875,0],[120,0,0,0,0]]},
+    {"text":"ฐุ","glyphs":[[20,0,0,546,0],[122,19,0,0,0]]},
+    {"text":"ญู","glyphs":[[14,0,0,875,0],[124,0,0,0,0]]},
+    {"text":"พุทฺธ","glyphs":[[34,0,0,702,0],[122,0,0,0,0],[27,0,0,654,6],[120,0,0,0,6],[28,0,0,565,12]]}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "script": "edge-gpos-script-elym",
+  "font": "fonts/edge-gpos-script-elym.ttf",
+  "font_source": "NotoSansElymaic-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "GSUB with only DFLT, GPOS with the script's tag (elym): the GPOS script chosen on its own (right to left)",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"𐿭𐿩","glyphs":[[35,0,0,360,4],[18,-20,0,475,0]]},
+    {"text":"𐿦𐿭𐿤","glyphs":[[9,0,0,867,8],[18,0,0,495,4],[37,0,0,609,0]]},
+    {"text":"𐿳𐿡𐿠𐿭𐿩","glyphs":[[35,0,0,360,16],[18,-20,0,475,12],[1,0,0,1158,8],[4,0,0,738,4],[23,0,0,739,0]]},
+    {"text":"𐿮𐿩𐿡","glyphs":[[4,0,0,738,8],[35,0,0,360,4],[26,0,0,851,0]]},
+    {"text":"𐿥𐿠𐿵𐿩","glyphs":[[35,0,0,360,12],[31,0,0,907,8],[1,0,0,1158,4],[34,0,0,691,0]]},
+    {"text":"𐿱𐿫𐿬𐿠 𐿦𐿭𐿤 𐿶 𐿥𐿳𐿥𐿣","glyphs":[[5,0,0,662,47],[34,0,0,691,43],[23,0,0,739,39],[34,0,0,691,35],[30,0,0,400,34],[39,0,0,786,30],[30,0,0,400,29],[9,0,0,867,25],[18,0,0,495,21],[37,0,0,609,17],[30,0,0,400,16],[1,0,0,1158,12],[16,0,0,704,8],[14,0,0,521,4],[24,0,0,814,0]]}
+  ]
+}

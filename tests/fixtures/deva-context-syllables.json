@@ -1,0 +1,16 @@
+{
+  "script": "deva-context-syllables",
+  "font": "fonts/deva-context-syllables.ttf",
+  "font_source": "Hind (Google Fonts), subset (SIL Open Font License)",
+  "note": "Lookahead leaves the syllable only after several input glyphs",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"र्⁠‍","glyphs":[[11,0,0,376,0],[1,0,0,0,6],[1,0,0,0,6]]},
+    {"text":"र्‍","glyphs":[[15,0,0,194,0],[1,0,0,0,0]]},
+    {"text":"र्⁠","glyphs":[[11,0,0,376,0],[1,0,0,0,6]]},
+    {"text":"र्͏‍क","glyphs":[[11,0,0,376,0],[1,0,0,0,0],[1,0,0,0,0],[2,0,0,771,11]]},
+    {"text":"क्⁠‍ष","glyphs":[[2,0,0,771,0],[5,-253,0,0,0],[1,0,0,0,6],[1,0,0,0,6],[4,0,0,580,12]]}
+  ]
+}

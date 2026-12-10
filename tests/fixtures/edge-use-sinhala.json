@@ -1,0 +1,15 @@
+{
+  "script": "edge-use-sinhala",
+  "font": "fonts/edge-use-sinhala.ttf",
+  "font_source": "NotoSansSinhala-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Sinhala clusters ending with virama and ZWNJ or ZWJ (Universal Shaping Engine)",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ක්‌","glyphs":[[21,0,0,1007,0],[77,-315,0,0,0],[1,0,0,0,6]]},
+    {"text":"ක්‌ෂ","glyphs":[[21,0,0,1007,0],[77,-315,0,0,0],[1,0,0,0,6],[57,0,0,830,9]]},
+    {"text":"ක්‍ෂ","glyphs":[[65,0,0,1424,0]]},
+    {"text":"ශ්‍ර","glyphs":[[56,0,0,915,0],[128,-865,0,0,0]]},
+    {"text":"ක්‌‍","glyphs":[[21,0,0,1007,0],[77,-315,0,0,0],[1,0,0,0,6],[1,0,0,0,6]]}
+  ]
+}

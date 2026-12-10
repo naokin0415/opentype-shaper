@@ -1,0 +1,17 @@
+{
+  "script": "edge-bot-thai",
+  "font": "fonts/edge-bot-thai.ttf",
+  "font_source": "NotoSansThai-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Beginning of text: Thai marks at the start",
+  "bot": true,
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ั","glyphs":[[119,0,0,594,0],[42,41,0,0,0]]},
+    {"text":"ัก","glyphs":[[119,0,0,594,0],[42,41,0,0,0],[26,0,0,600,3]]},
+    {"text":"่ก","glyphs":[[119,0,0,594,0],[39,41,0,0,0],[26,0,0,600,3]]},
+    {"text":"ิ่","glyphs":[[119,0,0,594,0],[81,41,0,0,0],[41,41,-59,0,0]]},
+    {"text":"กั","glyphs":[[26,0,0,600,0],[42,-2,0,0,0]]},
+    {"text":"๎","glyphs":[[119,0,0,594,0],[121,41,0,0,0]]}
+  ]
+}

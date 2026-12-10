@@ -1,0 +1,66 @@
+#:schema https://mago.carthage.software/1.60.2/schema.json
+version = "1"
+php-version = "8.1.0"
+
+[source]
+workspace = "."
+paths = ["src", "packages/harfbuzz/src", "tests"]
+# vendor: PHPUnit (composer install --dev) for the tests
+includes = ["data", "wasm/harfbuzz.php", "vendor/phpunit/phpunit/src"]
+excludes = []
+
+[source.glob]
+literal-separator = true
+
+[formatter]
+print-width = 120
+tab-width = 4
+use-tabs = false
+
+[linter]
+integrations = []
+
+[linter.rules]
+ambiguous-function-call = { enabled = false }
+literal-named-argument = { enabled = false }
+cyclomatic-complexity = { enabled = false }
+excessive-parameter-list = { enabled = false }
+halstead = { enabled = false, effort-threshold = 7000 }
+identity-comparison = { enabled = true }
+kan-defect = { enabled = false }
+no-boolean-flag-parameter = { enabled = false }
+no-else-clause = { enabled = false }
+no-empty = { enabled = true }
+# ported loops keep the shape of HarfBuzz's (docs/HARFBUZZ_MAP.md, tools/harfbuzz/side.php)
+prefer-early-continue = { enabled = false }
+no-duplicate-match-arm = { enabled = false }
+excessive-nesting = { enabled = true, threshold = 10, function-like-threshold = 10 }
+too-many-methods = { enabled = false }
+no-isset = { enabled = true, allow-array-checks = true }
+no-insecure-comparison = { enabled = true }
+no-literal-password = { enabled = true }
+
+[analyzer]
+plugins = []
+find-unused-definitions = true
+find-unused-expressions = true
+analyze-dead-code = true
+memoize-properties = true
+check-throws = true
+# RuntimeException is the library's one failure for corrupt or unreadable fonts (README, "Robust against broken fonts"),
+# thrown from any read of font data: it is documented on the public API, not on every internal function.
+unchecked-exceptions = [
+	"RuntimeException",
+	"Error",
+	"LogicException",
+	"ReflectionException",
+]
+unchecked-exception-classes = []
+check-missing-override = true
+find-unused-parameters = true
+strict-list-index-checks = true
+strict-array-index-existence = true
+allow-array-truthy-operand = false
+no-boolean-literal-comparison = true
+check-missing-type-hints = true
+register-super-globals = true

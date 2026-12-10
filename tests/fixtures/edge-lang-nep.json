@@ -1,0 +1,19 @@
+{
+  "script": "edge-lang-nep",
+  "font": "fonts/edge-lang-nep.ttf",
+  "font_source": "NotoSansDevanagari-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Nepali (language ne: LangSys NEP)",
+  "language": "ne",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"झ","glyphs":[[96,0,0,924,0]]},
+    {"text":"छ","glyphs":[[59,0,0,701,0]]},
+    {"text":"नेपाल","glyphs":[[72,0,0,555,0],[37,0,0,0,0],[73,0,0,568,6],[28,0,0,259,6],[80,0,0,678,12]]},
+    {"text":"भ","glyphs":[[76,0,0,703,0]]},
+    {"text":"५","glyphs":[[120,0,0,520,0]]},
+    {"text":"८","glyphs":[[121,0,0,520,0]]},
+    {"text":"९","glyphs":[[119,0,0,520,0]]},
+    {"text":"झ्","glyphs":[[96,0,0,924,0],[100,-221,0,0,0]]}
+  ]
+}

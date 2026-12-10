@@ -1,0 +1,15 @@
+{
+  "script": "edge-lang-tam",
+  "font": "fonts/edge-lang-tam.ttf",
+  "font_source": "taml-MuktaMalar (subset with fontTools, SIL Open Font License)",
+  "note": "Tamil (language ta: LangSys TAM)",
+  "language": "ta",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ஸ்ரீ","glyphs":[[77,0,0,1300,0]]},
+    {"text":"க்ஷ","glyphs":[[76,0,0,1435,0]]},
+    {"text":"ஶ்ரீ","glyphs":[[77,0,0,1300,0]]},
+    {"text":"தமிழ்","glyphs":[[25,0,0,673,0],[123,0,0,941,3],[101,0,0,719,9]]}
+  ]
+}

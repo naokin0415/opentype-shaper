@@ -1,0 +1,15 @@
+{
+  "script": "edge-bot-lao",
+  "font": "fonts/edge-bot-lao.ttf",
+  "font_source": "NotoSansLao-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Beginning of text: Lao marks at the start",
+  "bot": true,
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ັ","glyphs":[[1,0,0,594,0],[59,-403,0,0,0]]},
+    {"text":"ັກ","glyphs":[[1,0,0,594,0],[59,-403,0,0,0],[7,0,0,614,3]]},
+    {"text":"ີ້","glyphs":[[1,0,0,594,0],[67,-581,0,0,0],[92,-390,0,0,0]]},
+    {"text":"ກັ","glyphs":[[7,0,0,614,0],[59,-404,0,0,0]]}
+  ]
+}

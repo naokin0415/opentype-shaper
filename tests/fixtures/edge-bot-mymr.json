@@ -1,0 +1,15 @@
+{
+  "script": "edge-bot-mymr",
+  "font": "fonts/edge-bot-mymr.ttf",
+  "font_source": "NotoSansMyanmar-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Beginning of text: Myanmar marks at the start",
+  "bot": true,
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ိ","glyphs":[[354,0,0,594,0],[335,9,-42,0,0]]},
+    {"text":"ိက","glyphs":[[354,0,0,594,0],[335,9,-42,0,0],[2,0,0,1124,3]]},
+    {"text":"ျ","glyphs":[[354,0,0,594,0],[348,0,0,257,0]]},
+    {"text":"က","glyphs":[[2,0,0,1124,0]]}
+  ]
+}

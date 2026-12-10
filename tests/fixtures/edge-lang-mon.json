@@ -1,0 +1,18 @@
+{
+  "script": "edge-lang-mon",
+  "font": "fonts/edge-lang-mon.ttf",
+  "font_source": "NotoSansMyanmar-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Mon (language mnw: LangSys MON)",
+  "language": "mnw",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ၚ","glyphs":[[74,0,0,618,0]]},
+    {"text":"ၛ","glyphs":[[75,0,0,869,0]]},
+    {"text":"ၞ","glyphs":[[354,0,0,594,0],[78,13,0,0,0]]},
+    {"text":"ၟ","glyphs":[[354,0,0,594,0],[79,12,0,0,0]]},
+    {"text":"ၠ","glyphs":[[354,0,0,594,0],[80,38,0,0,0]]},
+    {"text":"ဍ္ဍ","glyphs":[[211,0,0,666,0]]},
+    {"text":"ညိ","glyphs":[[12,0,0,1109,0],[335,-7,0,0,0]]}
+  ]
+}

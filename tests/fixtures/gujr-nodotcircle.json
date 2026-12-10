@@ -1,0 +1,21 @@
+{
+  "script": "gujr-nodotcircle",
+  "font": "fonts/gujr-nodotcircle.ttf",
+  "font_source": "Farsan (Google Fonts), subset; the font has no dotted circle (SIL Open Font License)",
+  "note": "Broken clusters; word start for init after reordering; variation selector in a conjunct",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"્ચિ","glyphs":[[42,0,0,0,0],[20,0,0,221,3],[9,0,0,537,3]]},
+    {"text":"͏્ચિ","glyphs":[[1,0,0,0,0],[42,0,0,0,0],[20,0,0,221,5],[9,0,0,537,5]]},
+    {"text":"︀્ટિ","glyphs":[[1,0,0,0,0],[42,0,0,0,0],[17,0,0,221,6],[10,0,0,391,6]]},
+    {"text":"­્રિ","glyphs":[[1,0,0,0,0],[42,0,0,0,0],[17,0,0,221,5],[12,0,0,328,5]]},
+    {"text":"્ભ્ચ","glyphs":[[42,0,0,0,0],[46,0,0,434,3],[9,0,0,537,9]]},
+    {"text":"ક્ચિ","glyphs":[[32,0,0,221,0],[43,0,0,341,0],[9,0,0,537,0]]},
+    {"text":"િક","glyphs":[[14,0,0,221,0],[8,0,0,361,3]]},
+    {"text":"ેક","glyphs":[[38,0,0,0,0],[8,0,0,361,3]]},
+    {"text":"ંક","glyphs":[[4,0,0,0,0],[8,0,0,361,3]]},
+    {"text":"કા ્ચિ","glyphs":[[8,0,0,361,0],[13,0,0,220,0],[1,0,0,200,6],[42,0,0,0,6],[20,0,0,221,10],[9,0,0,537,10]]}
+  ]
+}

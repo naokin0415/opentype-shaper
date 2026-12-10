@@ -1,0 +1,18 @@
+{
+  "script": "sinh-topographical",
+  "font": "fonts/sinh-topographical.ttf",
+  "font_source": "Noto Sans Sinhala, modified: isol/init/medi/fina substitutions added (SIL Open Font License)",
+  "note": "Universal Shaping Engine topographical features",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"ක","glyphs":[[5,0,0,967,0]]},
+    {"text":"කක","glyphs":[[3,0,0,910,0],[6,0,0,863,3]]},
+    {"text":"කකක","glyphs":[[3,0,0,910,0],[4,0,0,938,3],[6,0,0,863,6]]},
+    {"text":"කකකක","glyphs":[[3,0,0,910,0],[4,0,0,938,3],[4,0,0,938,6],[6,0,0,863,9]]},
+    {"text":"ක ක","glyphs":[[3,0,0,910,0],[1,0,0,390,3],[6,0,0,863,4]]},
+    {"text":"කා කි ක","glyphs":[[3,0,0,910,0],[8,0,0,338,0],[1,0,0,390,6],[4,0,0,938,7],[9,-623,0,0,7],[1,0,0,390,13],[6,0,0,863,14]]},
+    {"text":"ක්ක","glyphs":[[5,0,0,967,0],[7,-325,0,0,0],[5,0,0,967,6]]}
+  ]
+}

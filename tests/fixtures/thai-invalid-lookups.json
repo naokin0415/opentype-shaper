@@ -1,0 +1,16 @@
+{
+  "script": "thai-invalid-lookups",
+  "font": "fonts/thai-invalid-lookups.ttf",
+  "font_source": "Noto Sans Thai, modified: invalid lookup types (every GSUB lookup 9, first GPOS lookup 10) (SIL Open Font License)",
+  "note": "Unknown lookup types are ignored",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"กิ่","glyphs":[[16,0,0,600,0],[63,0,0,0,0],[27,0,177,0,0]]},
+    {"text":"ปั้น","glyphs":[[52,0,0,605,0],[30,0,0,0,0],[32,30,179,0,0],[45,0,0,613,9]]},
+    {"text":"น้ำ","glyphs":[[45,0,0,613,0],[0,0,0,600,0],[32,0,0,0,0],[57,0,0,406,0]]},
+    {"text":"สวัสดีครับ","glyphs":[[78,0,0,572,0],[93,0,0,492,3],[30,0,0,0,3],[78,0,0,572,9],[7,0,0,616,12],[65,0,0,0,12],[15,0,0,614,18],[53,0,0,488,21],[30,0,0,0,21],[1,0,0,604,27]]},
+    {"text":"ฟ้า","glyphs":[[9,0,0,682,0],[32,0,0,0,0],[57,0,0,406,6]]}
+  ]
+}

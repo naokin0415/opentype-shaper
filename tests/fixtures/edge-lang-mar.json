@@ -1,0 +1,20 @@
+{
+  "script": "edge-lang-mar",
+  "font": "fonts/edge-lang-mar.ttf",
+  "font_source": "NotoSansDevanagari-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Marathi (language mr: LangSys MAR)",
+  "language": "mr",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"झ","glyphs":[[61,0,0,756,0]]},
+    {"text":"ल","glyphs":[[381,0,0,699,0]]},
+    {"text":"श्र","glyphs":[[223,0,0,708,0]]},
+    {"text":"र्‍य","glyphs":[[410,0,0,309,0],[78,0,0,580,9]]},
+    {"text":"ळ","glyphs":[[86,0,0,760,0]]},
+    {"text":"शिक्षण","glyphs":[[452,0,0,259,0],[385,0,0,672,0],[87,0,0,717,6],[67,0,0,723,15]]},
+    {"text":"महाराष्ट्र","glyphs":[[77,0,0,598,0],[85,0,0,531,3],[28,0,0,259,3],[79,0,0,409,9],[28,0,0,259,9],[370,0,0,584,15],[411,-74,0,0,15]]},
+    {"text":"झाले","glyphs":[[61,0,0,756,0],[28,0,0,259,0],[381,0,0,699,6],[37,-59,0,0,6]]},
+    {"text":"ल्ल","glyphs":[[158,0,0,451,0],[381,0,0,699,6]]}
+  ]
+}

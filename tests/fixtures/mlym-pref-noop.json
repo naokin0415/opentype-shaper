@@ -1,0 +1,16 @@
+{
+  "script": "mlym-pref-noop",
+  "font": "fonts/mlym-pref-noop.ttf",
+  "font_source": "Noto Sans Malayalam, modified: a pre-base form rule that matches but substitutes nothing (SIL Open Font License)",
+  "note": "Synthetic font for a rare branch",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"ക്ര","glyphs":[[2,0,0,1038,0],[8,0,0,0,0],[3,0,0,736,6]]},
+    {"text":"ക്രി","glyphs":[[2,0,0,1038,0],[8,0,0,0,0],[3,0,0,736,6],[5,0,0,228,6]]},
+    {"text":"ക്ക്ര","glyphs":[[2,0,0,1038,0],[8,0,0,0,0],[2,0,0,1038,6],[8,0,0,0,6],[3,0,0,736,12]]},
+    {"text":"ര","glyphs":[[3,0,0,736,0]]},
+    {"text":"ക്രൊ","glyphs":[[2,0,0,1038,0],[8,0,0,0,0],[3,0,0,736,6],[7,0,0,1427,6]]}
+  ]
+}

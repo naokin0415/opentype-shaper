@@ -1,0 +1,16 @@
+{
+  "script": "knda-edge",
+  "font": "fonts/knda-edge.ttf",
+  "font_source": "Noto Sans Kannada (subset) (SIL Open Font License)",
+  "note": "Rare branches: forbidden vowel pairs, reph forms, several pre-base vowels, pre-base forms",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"ರ್‍ಕ","glyphs":[[7,0,0,651,0],[1,0,0,0,0],[22,0,0,175,0]]},
+    {"text":"ರ್‍ಕಿ","glyphs":[[65,0,0,651,0],[1,0,0,0,0],[22,0,0,175,0]]},
+    {"text":"ರ್ಕ","glyphs":[[6,0,0,574,0],[21,0,0,567,0]]},
+    {"text":"ಕ್ರ","glyphs":[[6,0,0,574,0],[48,0,0,134,0]]},
+    {"text":"ಕೆ್","glyphs":[[66,0,0,574,0],[16,0,0,313,0]]}
+  ]
+}

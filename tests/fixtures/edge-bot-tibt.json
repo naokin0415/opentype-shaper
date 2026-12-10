@@ -1,0 +1,14 @@
+{
+  "script": "edge-bot-tibt",
+  "font": "fonts/edge-bot-tibt.ttf",
+  "font_source": "NotoSerifTibetan-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Beginning of text: Tibetan marks at the start",
+  "bot": true,
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ི","glyphs":[[1231,0,0,550,0],[1233,-652,0,0,0]]},
+    {"text":"ྐ","glyphs":[[1231,0,0,550,0],[1347,-651,-234,0,0]]},
+    {"text":"ཀ","glyphs":[[3,0,0,704,0]]}
+  ]
+}

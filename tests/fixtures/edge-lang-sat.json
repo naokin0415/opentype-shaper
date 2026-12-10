@@ -1,0 +1,15 @@
+{
+  "script": "edge-lang-sat",
+  "font": "fonts/edge-lang-sat.ttf",
+  "font_source": "NotoSansDevanagari-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Santali in Devanagari (language sat: LangSys SAT)",
+  "language": "sat",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ञ","glyphs":[[62,0,0,742,0]]},
+    {"text":"ण","glyphs":[[67,0,0,723,0]]},
+    {"text":"ङ","glyphs":[[57,0,0,637,0]]},
+    {"text":"ह़","glyphs":[[85,0,0,531,0],[101,-86,-32,0,0]]}
+  ]
+}

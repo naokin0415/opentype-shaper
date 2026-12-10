@@ -1,0 +1,17 @@
+{
+  "script": "thai-cgj-mark",
+  "font": "fonts/thai-cgj-mark.ttf",
+  "font_source": "IBM Plex Sans Thai (Google Fonts), subset; CGJ has a glyph with a mark anchor (SIL Open Font License)",
+  "note": "Default-ignorable glyphs keep their attachment offsets",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"แ͏","glyphs":[[8,0,0,576,0],[1,-576,-600,0,0]]},
+    {"text":"เ͏","glyphs":[[7,0,0,316,0],[1,-316,-600,0,0]]},
+    {"text":"โ͏","glyphs":[[9,0,0,316,0],[1,-316,-600,0,0]]},
+    {"text":"ฒ͏","glyphs":[[3,0,0,958,0],[1,-958,-42,0,0]]},
+    {"text":"กิ͏","glyphs":[[2,0,0,611,0],[11,-80,0,0,0],[1,-611,-42,0,0]]},
+    {"text":"น้ำ͏","glyphs":[[4,0,0,606,0],[0,0,0,472,0],[13,0,0,0,0],[0,0,0,472,0],[1,0,0,0,0]]}
+  ]
+}

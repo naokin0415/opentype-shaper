@@ -1,0 +1,16 @@
+{
+  "script": "edge-dotreph-mlym",
+  "font": "fonts/edge-dotreph-mlym.ttf",
+  "font_source": "NotoSansMalayalam-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Malayalam dot reph (U+0D4E) at the start of broken clusters",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ൎ","glyphs":[[277,0,0,562,0],[76,0,0,0,0]]},
+    {"text":"ൎി","glyphs":[[277,0,0,562,0],[76,0,0,0,0],[63,0,0,228,0]]},
+    {"text":"ൎക","glyphs":[[21,0,0,1038,0],[76,-241,154,0,0]]},
+    {"text":"കൎ്","glyphs":[[21,0,0,1038,0],[277,0,0,562,3],[75,0,0,0,3],[76,278,154,0,3]]},
+    {"text":"ൎൎ","glyphs":[[277,0,0,562,0],[76,0,0,0,0],[277,0,0,562,3],[76,0,0,0,3]]},
+    {"text":"ൎ‍ി","glyphs":[[277,0,0,562,0],[1,0,0,0,0],[76,0,0,0,0],[63,0,0,228,0]]}
+  ]
+}

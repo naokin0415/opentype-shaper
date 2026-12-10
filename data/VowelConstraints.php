@@ -1,0 +1,88 @@
+<?php
+// Prohibited vowel sequences, by script: a dotted circle is inserted after the first character, or after the second for
+// three-character rules. From HarfBuzz 12.3.2 hb-ot-shaper-vowel-constraints.cc by tools/make-vowel-constraints.py.
+// [first => [second => true | [third]]]
+return [
+	'deva' => [
+		0x0905 => [0x093A => true, 0x093B => true, 0x093E => true, 0x0945 => true, 0x0946 => true, 0x0949 => true, 0x094A => true, 0x094B => true, 0x094C => true, 0x094F => true, 0x0956 => true, 0x0957 => true],
+		0x0906 => [0x093A => true, 0x0945 => true, 0x0946 => true, 0x0947 => true, 0x0948 => true],
+		0x0909 => [0x0941 => true],
+		0x090F => [0x0945 => true, 0x0946 => true, 0x0947 => true],
+		0x0930 => [0x094D => [0x0907]],
+	],
+	'beng' => [
+		0x0985 => [0x09BE => true],
+		0x098B => [0x09C3 => true],
+		0x098C => [0x09E2 => true],
+	],
+	'guru' => [
+		0x0A05 => [0x0A3E => true, 0x0A48 => true, 0x0A4C => true],
+		0x0A72 => [0x0A3F => true, 0x0A40 => true, 0x0A47 => true],
+		0x0A73 => [0x0A41 => true, 0x0A42 => true, 0x0A4B => true],
+	],
+	'gujr' => [
+		0x0A85 => [0x0ABE => true, 0x0AC5 => true, 0x0AC7 => true, 0x0AC8 => true, 0x0AC9 => true, 0x0ACB => true, 0x0ACC => true],
+		0x0AC5 => [0x0ABE => true],
+	],
+	'orya' => [
+		0x0B05 => [0x0B3E => true],
+		0x0B0F => [0x0B57 => true],
+		0x0B13 => [0x0B57 => true],
+	],
+	'taml' => [
+		0x0B85 => [0x0BC2 => true],
+	],
+	'telu' => [
+		0x0C12 => [0x0C4C => true, 0x0C55 => true],
+		0x0C3F => [0x0C55 => true],
+		0x0C46 => [0x0C55 => true],
+		0x0C4A => [0x0C55 => true],
+	],
+	'knda' => [
+		0x0C89 => [0x0CBE => true],
+		0x0C8B => [0x0CBE => true],
+		0x0C92 => [0x0CCC => true],
+	],
+	'mlym' => [
+		0x0D07 => [0x0D57 => true],
+		0x0D09 => [0x0D57 => true],
+		0x0D0E => [0x0D46 => true],
+		0x0D12 => [0x0D3E => true, 0x0D57 => true],
+	],
+	'sinh' => [
+		0x0D85 => [0x0DCF => true, 0x0DD0 => true, 0x0DD1 => true],
+		0x0D8B => [0x0DDF => true],
+		0x0D8D => [0x0DD8 => true],
+		0x0D8F => [0x0DDF => true],
+		0x0D91 => [0x0DCA => true, 0x0DD9 => true, 0x0DDA => true, 0x0DDC => true, 0x0DDD => true, 0x0DDE => true],
+		0x0D94 => [0x0DDF => true],
+	],
+	'brah' => [
+		0x11005 => [0x11038 => true],
+		0x1100B => [0x1103E => true],
+		0x1100F => [0x11042 => true],
+	],
+	'khoj' => [
+		0x11200 => [0x1122C => true, 0x11231 => true, 0x11233 => true],
+		0x11206 => [0x1122C => true],
+		0x1122C => [0x11230 => true, 0x11231 => true],
+		0x11240 => [0x1122E => true],
+	],
+	'sind' => [
+		0x112B0 => [0x112E0 => true, 0x112E5 => true, 0x112E6 => true, 0x112E7 => true, 0x112E8 => true],
+	],
+	'tirh' => [
+		0x11481 => [0x114B0 => true],
+		0x1148B => [0x114BA => true],
+		0x1148D => [0x114BA => true],
+		0x114AA => [0x114B5 => true, 0x114B6 => true],
+	],
+	'modi' => [
+		0x11600 => [0x11639 => true, 0x1163A => true],
+		0x11601 => [0x11639 => true, 0x1163A => true],
+	],
+	'takr' => [
+		0x11680 => [0x116AD => true, 0x116B4 => true, 0x116B5 => true],
+		0x11686 => [0x116B2 => true],
+	],
+];

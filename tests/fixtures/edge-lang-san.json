@@ -1,0 +1,18 @@
+{
+  "script": "edge-lang-san",
+  "font": "fonts/edge-lang-san.ttf",
+  "font_source": "NotoSansDevanagari-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Sanskrit (language sa: LangSys SAN)",
+  "language": "sa",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"क्ष्म्य","glyphs":[[166,0,0,445,0],[156,0,0,325,12],[78,0,0,580,18]]},
+    {"text":"ह्म","glyphs":[[376,0,0,801,0]]},
+    {"text":"श्च","glyphs":[[364,0,0,693,0]]},
+    {"text":"द्ध","glyphs":[[351,0,0,799,0]]},
+    {"text":"द्व","glyphs":[[358,0,0,575,0]]},
+    {"text":"ङ्क्ष्व","glyphs":[[57,0,0,637,0],[100,-226,-10,0,0],[166,0,0,461,6],[81,0,0,556,18]]},
+    {"text":"ह्न","glyphs":[[375,0,0,622,0]]}
+  ]
+}

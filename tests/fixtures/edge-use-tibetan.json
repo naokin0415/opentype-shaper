@@ -1,0 +1,16 @@
+{
+  "script": "edge-use-tibetan",
+  "font": "fonts/edge-use-tibetan.ttf",
+  "font_source": "NotoSerifTibetan-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Tibetan numeral clusters with marks (Universal Shaping Engine)",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"༡༘","glyphs":[[1239,0,0,484,0],[1316,-5,-96,0,0]]},
+    {"text":"༢༹","glyphs":[[1240,0,0,518,0],[1320,0,0,0,0]]},
+    {"text":"༣༵","glyphs":[[1241,0,0,516,0],[1318,-26,66,0,0]]},
+    {"text":"༤༷","glyphs":[[1242,0,0,686,0],[1319,-208,116,0,0]]},
+    {"text":"༠༡༢༘","glyphs":[[1238,0,0,549,0],[1239,0,0,484,3],[1240,0,0,518,6],[1316,-18,54,0,6]]},
+    {"text":"ཀ༡༘","glyphs":[[4,0,0,704,0],[1239,0,0,484,3],[1316,-5,-96,0,3]]}
+  ]
+}

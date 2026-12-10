@@ -1,0 +1,6 @@
+# file	reason
+khmr-Chenla.ttf	Apple AAT (morx) tables, which HarfBuzz uses instead of OpenType
+khmr-Content.ttf	Apple AAT (morx) tables, which HarfBuzz uses instead of OpenType
+khmr-Siemreap.ttf	Apple AAT (morx) tables, which HarfBuzz uses instead of OpenType
+lao-Phetsarath.ttf	Apple AAT (morx) tables, which HarfBuzz uses instead of OpenType
+NotoSansMyanmar-Regular.ttf	fuzzing only: ZWJ/ZWNJ after ra before a virama-initial syllable (invalid text)

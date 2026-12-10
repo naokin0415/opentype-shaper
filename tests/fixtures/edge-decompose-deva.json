@@ -1,0 +1,18 @@
+{
+  "script": "edge-decompose-deva",
+  "font": "fonts/edge-decompose-deva.ttf",
+  "font_source": "NotoSansDevanagari-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Devanagari font without the precomposed nukta letters U+0958..U+095F: they are decomposed",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"क़","glyphs":[[127,0,0,768,0]]},
+    {"text":"ख़ग़","glyphs":[[128,0,0,818,0],[129,0,0,563,6]]},
+    {"text":"ज़्य","glyphs":[[179,0,0,572,0],[78,0,0,580,9]]},
+    {"text":"ड़ि","glyphs":[[447,0,0,259,0],[131,0,0,535,0]]},
+    {"text":"ढ़ी","glyphs":[[132,0,0,563,0],[30,0,0,259,0]]},
+    {"text":"फ़ॅ","glyphs":[[134,0,0,771,0],[41,-209,0,0,0]]},
+    {"text":"य़ा","glyphs":[[135,0,0,580,0],[28,0,0,259,0]]},
+    {"text":"क़्ष","glyphs":[[173,0,0,550,0],[83,0,0,578,9]]}
+  ]
+}

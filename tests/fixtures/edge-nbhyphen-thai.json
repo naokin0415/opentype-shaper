@@ -1,0 +1,13 @@
+{
+  "script": "edge-nbhyphen-thai",
+  "font": "fonts/edge-nbhyphen-thai.ttf",
+  "font_source": "NotoSansThai-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Thai font with U+2010 but not U+2011 (non-breaking hyphen drawn with the hyphen)",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ก‑ข","glyphs":[[26,0,0,600,0],[19,0,0,322,3],[20,0,0,547,6]]},
+    {"text":"‑","glyphs":[[19,0,0,322,0]]},
+    {"text":"ก‐ข‑ค","glyphs":[[26,0,0,600,0],[19,0,0,322,3],[20,0,0,547,6],[19,0,0,322,9],[23,0,0,614,12]]}
+  ]
+}

@@ -1,0 +1,10 @@
+# HarfBuzz test cases where the library is known to differ (tools/verify/hbsuite.php), with the reason; line numbers of
+# HarfBuzz 12.3.2's test files
+in-house/aat-morx.tests:1	Apple AAT tables (morx); applications send such fonts to HarfBuzz (Shaper::needsHarfBuzz)
+in-house/aat-trak.tests:1	Apple AAT tables (trak); Shaper::needsHarfBuzz
+text-rendering-tests/MORX-14.tests:3	Apple AAT tables (morx); Shaper::needsHarfBuzz
+text-rendering-tests/MORX-24.tests:2	Apple AAT tables (morx); Shaper::needsHarfBuzz
+text-rendering-tests/MORX-34.tests:2	Apple AAT tables (morx); Shaper::needsHarfBuzz
+text-rendering-tests/MORX-36.tests:2	Apple AAT tables (morx); Shaper::needsHarfBuzz
+text-rendering-tests/MORX-41.tests:5	Apple AAT tables (morx); Shaper::needsHarfBuzz
+in-house/rand.tests:3	the rand feature (random alternates) is not ported

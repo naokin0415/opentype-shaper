@@ -1,0 +1,17 @@
+{
+  "script": "edge-bot-deva",
+  "font": "fonts/edge-bot-deva.ttf",
+  "font_source": "NotoSansDevanagari-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Beginning of text: Devanagari marks at the start",
+  "bot": true,
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ि","glyphs":[[29,0,0,259,0],[630,0,0,510,0]]},
+    {"text":"िक","glyphs":[[29,0,0,259,0],[630,0,0,510,0],[53,0,0,768,3]]},
+    {"text":"ं","glyphs":[[630,0,0,510,0],[97,6,0,0,0]]},
+    {"text":"्क","glyphs":[[630,0,0,510,0],[100,-5,-21,0,0],[53,0,0,768,3]]},
+    {"text":"क","glyphs":[[53,0,0,768,0]]},
+    {"text":"़","glyphs":[[630,0,0,510,0],[101,-66,80,0,0]]}
+  ]
+}

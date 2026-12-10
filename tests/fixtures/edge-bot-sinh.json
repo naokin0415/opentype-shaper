@@ -1,0 +1,14 @@
+{
+  "script": "edge-bot-sinh",
+  "font": "fonts/edge-bot-sinh.ttf",
+  "font_source": "NotoSansSinhala-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Beginning of text: Sinhala marks at the start",
+  "bot": true,
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ි","glyphs":[[249,0,0,622,0],[83,-581,0,0,0]]},
+    {"text":"්ක","glyphs":[[249,0,0,622,0],[77,-275,193,0,0],[21,0,0,1007,3]]},
+    {"text":"ක","glyphs":[[21,0,0,1007,0]]}
+  ]
+}

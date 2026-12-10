@@ -1,0 +1,56 @@
+{
+    "name": "tuh/opentype-shaper",
+    "description": "OpenType text shaping in pure PHP, ported from HarfBuzz 12.3.2 and checked against it, for every script HarfBuzz shapes with OpenType (Indic, Thai, Lao, Khmer, Myanmar, the Universal Shaping Engine scripts, Arabic, Hebrew, Hangul, ...)",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Naoki Nakamura",
+            "homepage": "https://github.com/naokin0415"
+        }
+    ],
+    "keywords": [
+        "opentype",
+        "shaping",
+        "harfbuzz",
+        "indic",
+        "devanagari",
+        "thai",
+        "khmer",
+        "myanmar",
+        "sinhala",
+        "tibetan",
+        "pdf",
+        "font",
+        "arabic",
+        "hebrew",
+        "use"
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-mbstring": "*",
+        "ext-pcre": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6 || ^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "OpenTypeShaper\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "OpenTypeShaper\\Tests\\": "tests/",
+            "OpenTypeShaper\\Wasm\\": "packages/harfbuzz/src/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "support": {
+        "issues": "https://github.com/naokin0415/opentype-shaper/issues",
+        "source": "https://github.com/naokin0415/opentype-shaper"
+    },
+    "homepage": "https://github.com/naokin0415/opentype-shaper"
+}

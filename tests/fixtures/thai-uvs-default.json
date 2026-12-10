@@ -1,0 +1,16 @@
+{
+  "script": "thai-uvs-default",
+  "font": "fonts/thai-uvs-default.ttf",
+  "font_source": "Noto Sans Thai, modified: cmap format 14 with default variation sequences (SIL Open Font License)",
+  "note": "Default variation sequences; text without Thai letters",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"ก︀ข","glyphs":[[16,0,0,600,0],[12,0,0,547,6]]},
+    {"text":"ข︀ก","glyphs":[[12,0,0,547,0],[16,0,0,600,6]]},
+    {"text":"ก︁ก","glyphs":[[12,0,0,547,0],[16,0,0,600,6]]},
+    {"text":"ค︀","glyphs":[[15,0,0,614,0],[79,0,0,0,0]]},
+    {"text":"12 ab","glyphs":[[0,0,0,600,0],[0,0,0,600,1],[79,0,0,260,2],[0,0,0,600,3],[0,0,0,600,4]]}
+  ]
+}

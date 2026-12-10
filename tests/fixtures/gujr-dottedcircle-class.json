@@ -1,0 +1,18 @@
+{
+  "script": "gujr-dottedcircle-class",
+  "font": "fonts/gujr-dottedcircle-class.ttf",
+  "font_source": "Mukta Vaani (Google Fonts), subset (SIL Open Font License)",
+  "note": "An inserted dotted circle has no glyph class until substituted",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"િં","glyphs":[[4,0,0,265,0],[7,0,0,677,0],[2,0,0,0,0]]},
+    {"text":"⁠િં","glyphs":[[1,0,0,0,0],[4,0,0,265,0],[7,0,0,677,0],[2,0,0,0,0]]},
+    {"text":" િં","glyphs":[[1,0,0,222,0],[4,0,0,265,0],[7,0,0,677,0],[2,0,0,0,0]]},
+    {"text":"કિંિં","glyphs":[[9,0,0,265,0],[3,0,0,527,0],[4,0,0,265,0],[7,0,0,677,0],[2,0,0,0,0]]},
+    {"text":"◌િં","glyphs":[[10,0,0,265,0],[7,0,0,677,0]]},
+    {"text":"કિં","glyphs":[[9,0,0,265,0],[3,0,0,527,0]]},
+    {"text":"ંક","glyphs":[[7,0,0,677,0],[2,0,0,0,0],[3,0,0,527,3]]}
+  ]
+}

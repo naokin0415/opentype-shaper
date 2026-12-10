@@ -1,0 +1,20 @@
+{
+  "script": "deva-invalid-context",
+  "font": "fonts/deva-invalid-context.ttf",
+  "font_source": "Noto Sans Devanagari subset, modified: a chaining context subtable with an invalid format (4) (SIL Open Font License)",
+  "note": "Synthetic font for a rare branch",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"अा","glyphs":[[2,0,0,764,0],[51,0,0,510,0],[5,0,0,259,0]]},
+    {"text":"अाॅ","glyphs":[[2,0,0,764,0],[51,0,0,510,0],[5,0,0,259,0],[7,0,0,0,0]]},
+    {"text":"कि्","glyphs":[[30,0,0,259,0],[9,0,0,768,0],[13,-221,0,0,0]]},
+    {"text":"किि","glyphs":[[6,0,0,259,0],[30,0,0,259,0],[9,0,0,768,0]]},
+    {"text":"कि्ष","glyphs":[[30,0,0,259,0],[9,0,0,768,0],[13,-221,0,0,0],[11,0,0,578,9]]},
+    {"text":"र्कि","glyphs":[[39,0,0,259,0],[9,0,0,768,0],[48,0,0,0,0]]},
+    {"text":"क्षि","glyphs":[[32,0,0,259,0],[12,0,0,717,0]]},
+    {"text":"अॆ","glyphs":[[2,0,0,764,0],[51,0,0,510,0],[8,6,0,0,0]]},
+    {"text":"ऒॆ","glyphs":[[4,0,0,1023,0],[8,105,0,0,0]]}
+  ]
+}

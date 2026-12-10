@@ -1,0 +1,14 @@
+{
+  "script": "sinh-cmap12",
+  "font": "fonts/sinh-cmap12.ttf",
+  "font_source": "Noto Sans Sinhala (subset with archaic numbers outside the BMP) (SIL Open Font License)",
+  "note": "cmap format 12",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"𑇡𑇢 ශ්‍රී","glyphs":[[244,0,0,860,0],[245,0,0,1160,4],[1,0,0,390,8],[55,0,0,915,9],[127,-865,0,0,9],[93,-748,0,0,9]]},
+    {"text":"𑇴 කොළඹ","glyphs":[[263,0,0,1135,0],[1,0,0,390,4],[111,0,0,631,5],[20,0,0,1007,5],[79,0,0,338,5],[59,0,0,784,11],[50,0,0,874,14]]},
+    {"text":"ලංකා 𑇡","glyphs":[[53,0,0,852,0],[61,0,0,470,0],[20,0,0,1007,6],[79,0,0,338,6],[1,0,0,390,12],[244,0,0,860,13]]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "script": "edge-bot-khmr",
+  "font": "fonts/edge-bot-khmr.ttf",
+  "font_source": "NotoSansKhmer-Regular (subset with fontTools, SIL Open Font License)",
+  "note": "Beginning of text: Khmer marks at the start",
+  "bot": true,
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "cases": [
+    {"text":"ិ","glyphs":[[309,0,0,635,0],[62,-20,-84,0,0]]},
+    {"text":"ិក","glyphs":[[309,0,0,635,0],[62,-20,-84,0,0],[6,0,0,636,3]]},
+    {"text":"្ក","glyphs":[[309,0,0,635,0],[140,0,-26,0,0]]},
+    {"text":"ក","glyphs":[[6,0,0,636,0]]}
+  ]
+}

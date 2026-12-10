@@ -1,0 +1,14 @@
+{
+  "script": "mymr-edge",
+  "font": "fonts/mymr-edge.ttf",
+  "font_source": "Noto Sans Myanmar (subset) (SIL Open Font License)",
+  "note": "Rare branches: forbidden vowel pairs, reph forms, several pre-base vowels, pre-base forms",
+  "reference": "HarfBuzz 12.3.2 (OpenType shaper)",
+  "upem": 1000,
+  "format": "glyphs: [glyph id, x offset, y offset, x advance, cluster (UTF-8 byte offset)] in font units",
+  "cases": [
+    {"text":"ကေေ","glyphs":[[5,0,0,618,0],[5,0,0,618,0],[2,0,0,1124,0]]},
+    {"text":"ကေ","glyphs":[[5,0,0,618,0],[2,0,0,1124,0]]},
+    {"text":"ကြေေ","glyphs":[[5,0,0,618,0],[5,0,0,618,0],[4,0,0,229,0],[2,0,0,1124,0]]}
+  ]
+}
