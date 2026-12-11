@@ -14,7 +14,7 @@ changed. They are examples, not part of the library: copy them into an applicati
 | Search and copy | ToUnicode map and /ActualText | /ActualText |
 | Tested with | Dompdf 3.x (main of 2026-12-08) | php-pdf 1.28.0 |
 
-All examples share `examples/text-runs/`:
+These examples, and the one for tc-lib-pdf (docs/TC-LIB-PDF.md), share `examples/text-runs/`:
 
 - `TextRuns.php`: a line cut into runs of one script and one direction, in drawing order (UAX #9, the Unicode
   Bidirectional Algorithm, with bundled Unicode 17.0 data; no intl). `tools/bidi-conformance.php` runs Unicode's
@@ -58,8 +58,8 @@ php examples/dompdf.php vendor/autoload.php <font dir> [built-in.pdf] [shaped.pd
 
 ## php-pdf
 
-php-pdf's classes are final, so `ShapedText` draws next to them, with `Page::fontResource()` and
-`Page::rawContentStream()`:
+php-pdf's classes are final, so `ShapedText` (with the same methods as the one for tc-lib-pdf) draws next to them,
+with `Page::fontResource()` and `Page::rawContentStream()`:
 
 ```php
 require 'examples/php-pdf/ShapedText.php';

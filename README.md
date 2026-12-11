@@ -6,33 +6,32 @@
 
 **In short.** Give it text and an OpenType font; it returns the glyphs to draw and where to draw them, as HarfBuzz does.
 Hand these to a PHP library that draws glyphs by their index, such as
-[tc-lib-pdf](https://github.com/tecnickcom/tc-lib-pdf) (a small helper writes them with its public API), and Hindi,
-Thai, Khmer, Arabic, Sinhala, Tibetan and the other complex scripts come out right in the PDF, as searchable text. Pure
-PHP 8.1 or later with mbstring: no native library, no external program.
+[tc-lib-pdf](https://github.com/tecnickcom/tc-lib-pdf) (a small class of the examples draws them with its public API),
+and Hindi, Thai, Khmer, Arabic, Sinhala, Tibetan and the other complex scripts come out right in the PDF, as searchable
+text. Pure PHP 8.1 or later with mbstring: no native library, no external program.
 
 ```php
 use OpenTypeShaper\Shaper;
 
-$font = 'NotoSansDevanagari-Regular.ttf';
-$text = 'हिन्दी';
+// opentype-shaper: which glyphs to draw, and where
+$shaped = Shaper::forFont('NotoSansDevanagari-Regular.ttf')->shape('हिन्दी');
+// $shaped['glyphs'] = [[glyph id, x offset, y offset, x advance, cluster], ...], in font units
 
-// tc-lib-pdf: the font, imported to be drawn by glyph index (tcLibFont() and the others: examples/helpers.php)
+// tc-lib-pdf, with ShapedText of the examples
+require 'examples/tc-lib-pdf/ShapedText.php';
 define('K_PATH_FONTS', '/path/to/converted-fonts/');
 $pdf = new \Com\Tecnick\Pdf\Tcpdf();
 $pdf->addPage();
-$pdf->page->addContent($pdf->font->insert($pdf->pon, tcLibFont($font, K_PATH_FONTS), '', 18)['out']);
-
-// opentype-shaper: which glyphs to draw, and where
-$shaped = Shaper::forFont($font)->shape($text);
-// $shaped['glyphs'] = [[glyph id, x offset, y offset, x advance, cluster], ...], in font units
-
-// glyphRunContent(): writes them as PDF content with tc-lib-pdf's public API, with the text for search and copy
-$pdf->page->addContent(glyphRunContent($pdf, glyphRun($shaped, $text), 20, 40, $shaped['upem'], $text));
+$hindi = new ShapedText($pdf, 'NotoSansDevanagari-Regular.ttf', K_PATH_FONTS);
+$hindi->line('हिन्दी', 20, 40, 18);                            // x 20 mm, baseline 40 mm from the top, 18 pt
+$hindi->paragraph($longText, 20, 60, 170, 12, 7, 'left');     // broken into lines 170 mm wide, 7 mm apart
 ```
 
-`tcLibFont()`, `glyphRun()` and `glyphRunContent()` are small helpers of the examples (tc-lib-pdf as released, tested
-with tc-lib-pdf 8.90.1), not part of this library. [docs/TC-LIB-PDF.md](docs/TC-LIB-PDF.md) explains each step, and
-[examples/tc-lib-pdf.php](examples/tc-lib-pdf.php) is the complete example.
+`ShapedText` is a class of the examples (tc-lib-pdf as released, tested with tc-lib-pdf 8.90.1 and 8.85.1), not part of
+this library; it also breaks lines and handles right-to-left text (UAX #9). Examples for [php-pdf](https://github.com/dskripchenko/php-pdf)
+(the same class) and [Dompdf](https://github.com/dompdf/dompdf) (a PDF backend, for HTML):
+[docs/DOMPDF-AND-PHP-PDF.md](docs/DOMPDF-AND-PHP-PDF.md). [docs/TC-LIB-PDF.md](docs/TC-LIB-PDF.md) explains how it
+works, and [examples/tc-lib-pdf.php](examples/tc-lib-pdf.php) is the complete example.
 
 **What it is for.** Many writing systems cannot be printed by placing one glyph per character: in Hindi, Thai, Khmer,
 Arabic or Sinhala, letters join, change shape, combine into new forms and are reordered, and the font holds the rules
@@ -196,8 +195,8 @@ text can be searched and copied); the advance widths of the glyphs (/W) are the 
 shows how with [tc-lib-pdf](https://github.com/tecnickcom/tc-lib-pdf), with a complete example
 (`examples/tc-lib-pdf.php`).
 docs/DOMPDF-AND-PHP-PDF.md has examples for [Dompdf](https://github.com/dompdf/dompdf) (HTML, through a PDF backend of
-its own) and [php-pdf](https://github.com/dskripchenko/php-pdf), with right-to-left text (UAX #9) and line breaking
-(UAX #14 with intl), without changing either library.
+its own) and [php-pdf](https://github.com/dskripchenko/php-pdf). All of them break lines (UAX #14 with intl) and handle
+right-to-left text (UAX #9) without changing the PDF library.
 
 ## Tests
 ```

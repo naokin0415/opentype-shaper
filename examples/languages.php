@@ -8,11 +8,9 @@
 
 declare(strict_types=1);
 
-use OpenTypeShaper\Shaper;
-
 [, $autoload, $fonts, $latin, $out] = $argv + [4 => 'languages.pdf'];
 require $autoload;
-require __DIR__ . '/helpers.php';
+require __DIR__ . '/tc-lib-pdf/ShapedText.php';
 
 // English name, the name in its script, font file, BCP 47 tag for shape()
 const LANGUAGES = [
@@ -65,19 +63,13 @@ define('K_PATH_FONTS', $fontDir);
 
 $pdf = new \Com\Tecnick\Pdf\Tcpdf();
 $pdf->addPage(['format' => '', 'width' => 222, 'height' => 120]);
-$names = [];
-foreach (LANGUAGES as $i => [$english, $native, $file, $lang]) {
-    $path = $fonts . '/' . $file;
-    $names[$file] ??= tcLibFont($path, $fontDir);
+$english = new ShapedText($pdf, $latin, $fontDir);
+foreach (LANGUAGES as $i => [$name, $native, $file, $lang]) {
     // three columns of thirteen lines
     $x = 12 + (intdiv($i, 13) * 70);
     $y = 14 + (($i % 13) * 8);
-    $pdf->font->insert($pdf->pon, tcLibFont($latin, $fontDir), '', 9);
-    $shaped = Shaper::forFont($latin)->shape($english);
-    $pdf->page->addContent(glyphRunContent($pdf, glyphRun($shaped, $english), $x, $y, $shaped['upem'], $english));
-    $pdf->font->insert($pdf->pon, $names[$file], '', 14);
-    $shaped = Shaper::forFont($path)->shape($native, ['bot' => true, 'language' => $lang]);
-    $pdf->page->addContent(glyphRunContent($pdf, glyphRun($shaped, $native), $x + 24, $y, $shaped['upem'], $native));
+    $english->line($name, $x, $y, 9);
+    (new ShapedText($pdf, $fonts . '/' . $file, $fontDir, language: $lang))->line($native, $x + 24, $y, 14);
 }
 file_put_contents($out, $pdf->getOutPDFString());
 echo "$out\n";
