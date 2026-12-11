@@ -2,22 +2,28 @@
 
 This project follows [Semantic Versioning](https://semver.org) for its public API (README, Scope and support).
 
+## 1.0.2 (2026-12-11)
+
+Examples only; the library is the same as in 1.0.1.
+
+- Examples on tc-lib-pdf: `ShapedText` (examples/tc-lib-pdf/ShapedText.php) draws lines and paragraphs with
+  tc-lib-pdf's public API (tc-lib-pdf as released; tested with 8.90.1 and 8.85.1), with right-to-left text (UAX #9)
+  and line breaking (ICU with the intl extension; after spaces without it). It replaces the helpers of
+  examples/helpers.php (`tcLibFont()`, `glyphRun()`, `glyphRunContent()`, `glyphCount()`); `ShapedText::importFont()`
+  adds the font's glyph count to tc-lib-pdf's definition file as `tcLibFont()` did. The README and docs/TC-LIB-PDF.md
+  show it.
+- Examples on php-pdf: `ShapedText` has the same methods as the one for tc-lib-pdf (docs/DOMPDF-AND-PHP-PDF.md).
+
 ## 1.0.1 (2026-12-11)
 
-- Examples on tc-lib-pdf as released (tested with 8.90.1 and 8.85.1): `ShapedText` (examples/tc-lib-pdf/ShapedText.php)
-  draws lines and paragraphs with tc-lib-pdf's public API, with right-to-left text (UAX #9) and line breaking (ICU with
-  the intl extension; after spaces without it). It replaces the helpers of 1.0.0 (examples/helpers.php: `tcLibFont()`,
-  `glyphRun()`, `glyphRunContent()`), which called `Tcpdf::getGlyphRun()`, a method tc-lib-pdf does not have. The
-  README and docs/TC-LIB-PDF.md show it.
-- Examples: a glyph that brings no text is recorded as the character the font maps to it, so that tc-lib-pdf's own text
-  functions can use the same glyph in the same font (U+200B when no character maps to it).
-- Examples: `ShapedText::importFont()` adds the font's glyph count to tc-lib-pdf's definition file when tc-lib-pdf-font
-  did not write it (fonts without variation sequences), so that a glyph drawn for other characters gets a code of its
-  own in the ToUnicode map.
-- Examples for Dompdf (a PDF backend, for HTML) and php-pdf (`ShapedText`, with the same methods as for tc-lib-pdf),
-  without changing either library (docs/DOMPDF-AND-PHP-PDF.md). The examples share examples/text-runs: `TextRuns`
-  (UAX #9, with bundled Unicode 17.0 data; tools/bidi-conformance.php runs Unicode's conformance tests on it),
-  `ShapedLine` and `LineBreaks`.
+- Examples: `glyphRunContent()` (examples/helpers.php) writes the shaped glyphs with tc-lib-pdf's public API
+  (tc-lib-pdf as released; tested with 8.90.1 and 8.85.1); the README and docs/TC-LIB-PDF.md show it.
+- Examples: `glyphRunContent()` records a glyph that brings no text as the character the font maps to it, so that
+  tc-lib-pdf's own text functions can use the same glyph in the same font (U+200B when no character maps to it).
+- Examples: `tcLibFont()` adds the font's glyph count to tc-lib-pdf's definition file when tc-lib-pdf-font did not write
+  it (fonts without variation sequences), so that a glyph drawn for other characters gets a code of its own in the
+  ToUnicode map.
+- Examples for Dompdf and php-pdf, without changing either library (docs/DOMPDF-AND-PHP-PDF.md).
 - docs/HARFBUZZ_MAP.md: the state of each function as it is (same, differs, missing, to check).
 - composer.json: the license is an SPDX expression for every part: MIT, MIT-Modern-Variant (HarfBuzz's "Old MIT")
   and Unicode-3.0 (data from the Unicode Character Database).
