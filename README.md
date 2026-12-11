@@ -195,6 +195,9 @@ shaper gives. `$shaper->glyphTexts()` gives the characters each glyph stands for
 text can be searched and copied); the advance widths of the glyphs (/W) are the font's own (hmtx). docs/TC-LIB-PDF.md
 shows how with [tc-lib-pdf](https://github.com/tecnickcom/tc-lib-pdf), with a complete example
 (`examples/tc-lib-pdf.php`).
+docs/DOMPDF-AND-PHP-PDF.md has examples for [Dompdf](https://github.com/dompdf/dompdf) (HTML, through a PDF backend of
+its own) and [php-pdf](https://github.com/dskripchenko/php-pdf), with right-to-left text (UAX #9) and line breaking
+(UAX #14 with intl), without changing either library.
 
 ## Tests
 ```
