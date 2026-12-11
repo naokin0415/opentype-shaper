@@ -2,10 +2,7 @@
     "name": "tuh/opentype-shaper-harfbuzz",
     "description": "HarfBuzz 12.3.2 compiled to PHP, for opentype-shaper: Apple AAT fonts, checking the library against HarfBuzz on your own fonts (tools/selfcheck.php)",
     "type": "library",
-    "license": [
-        "MIT",
-        "Apache-2.0 WITH LLVM-exception"
-    ],
+    "license": "MIT AND MIT-Modern-Variant AND Apache-2.0 WITH LLVM-exception",
     "authors": [
         {
             "name": "Naoki Nakamura",
@@ -26,9 +23,9 @@
             "OpenTypeShaper\\Wasm\\": "src/"
         }
     },
-    "homepage": "https://github.com/naokin0415/opentype-shaper-harfbuzz",
+    "homepage": "https://github.com/naokin0415/opentype-shaper",
     "support": {
         "issues": "https://github.com/naokin0415/opentype-shaper/issues",
-        "source": "https://github.com/naokin0415/opentype-shaper-harfbuzz"
+        "source": "https://github.com/naokin0415/opentype-shaper"
     }
 }

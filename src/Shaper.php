@@ -21,7 +21,7 @@ use OpenTypeShaper\Internal\ArabicShaper;
 final class Shaper
 {
     /** Library version */
-    public const VERSION = '1.0.0';
+    public const VERSION = '1.0.1';
 
     /** @var array<string, self> */
     private static array $instances = [];

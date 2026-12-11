@@ -2,6 +2,21 @@
 
 This project follows [Semantic Versioning](https://semver.org) for its public API (README, Scope and support).
 
+## 1.0.1 (2026-12-11)
+
+- Examples: `glyphRunContent()` (examples/helpers.php) writes the shaped glyphs with tc-lib-pdf's public API
+  (tc-lib-pdf as released; tested with 8.90.1 and 8.85.1); the README and docs/TC-LIB-PDF.md show it.
+- Examples: `glyphRunContent()` records a glyph that brings no text as the character the font maps to it, so that
+  tc-lib-pdf's own text functions can use the same glyph in the same font (U+200B when no character maps to it).
+- Examples: `tcLibFont()` adds the font's glyph count to tc-lib-pdf's definition file when tc-lib-pdf-font did not write
+  it (fonts without variation sequences), so that a glyph drawn for other characters gets a code of its own in the
+  ToUnicode map.
+- Examples for Dompdf and php-pdf, without changing either library (docs/DOMPDF-AND-PHP-PDF.md).
+- docs/HARFBUZZ_MAP.md: the state of each function as it is (same, differs, missing, to check).
+- composer.json: the license is an SPDX expression for every part: MIT, MIT-Modern-Variant (HarfBuzz's "Old MIT")
+  and Unicode-3.0 (data from the Unicode Character Database).
+- packages/harfbuzz/composer.json: the license as one SPDX expression; homepage and source point to this repository.
+
 ## 1.0.0 (2026-12-10)
 
 First public release.

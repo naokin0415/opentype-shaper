@@ -2,7 +2,7 @@
     "name": "tuh/opentype-shaper",
     "description": "OpenType text shaping in pure PHP, ported from HarfBuzz 12.3.2 and checked against it, for every script HarfBuzz shapes with OpenType (Indic, Thai, Lao, Khmer, Myanmar, the Universal Shaping Engine scripts, Arabic, Hebrew, Hangul, ...)",
     "type": "library",
-    "license": "MIT",
+    "license": "MIT AND MIT-Modern-Variant AND Unicode-3.0",
     "authors": [
         {
             "name": "Naoki Nakamura",

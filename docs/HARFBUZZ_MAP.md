@@ -6,41 +6,41 @@ this file, `tools/harfbuzz/side.php <Class::method>` shows a method beside its H
 structure follows HarfBuzz, HarfBuzz's own comments mark the steps (searchable in both).
 
 Each HarfBuzz function, where the port does the same, and whether they agree line by line. Status: **same** (checked
-line by line), **fixed** (a difference found and fixed, date), **differs** (known difference, not fixed), **missing**
-(not ported), **to check** (not yet compared line by line). Every row that changes is checked with the whole
+line by line), **differs** (known difference), **missing** (not ported), **to check** (not yet compared line by
+line). Every row that changes is checked with the whole
 verification (docs/VERIFY.md).
 
 ## 1. Applying lookups (hb-ot-layout-gsubgpos.hh)
 
 | HarfBuzz | Port (src/Internal) | Status | Notes |
 |---|---|---|---|
-| matcher_t::may_skip, may_match | OtShaper::skipKind, ignored, isDefaultIgnorable, isHidden; stepIdx | same (2026-11-03) | SKIP_YES/MAYBE/NO = 2/1/0; ZWNJ ignored in GPOS or in context with auto ZWNJ, ZWJ in context or with auto ZWJ; mask and syllable in may_match |
-| skipping_iterator_t::next, prev | OtShaper::stepIdx, nextIdx, prevIdx | fixed 2026-11-03 | a glyph of another syllable no longer stops the scan when it may be skipped (it is MATCH_NO, as in HarfBuzz) |
-| match_input | OtShaper::ligCompatible; gsubSub case 4, applyRules | fixed 2026-11-03 | ligature-component conditions (first_lig_id/comp, LIGBASE_MAY_SKIP), for ligatures and for context input alike |
-| ligate_input | OtShaper::gsubSub case 4 ligation | same (2026-11-03) | lig props as one field (ligId, ligComp, numComps): mark props replace ligature-base props (a first attempt kept them and broke 54 Khmer cases); components_so_far; marks after the last component re-adjusted |
-| apply_lookup (match_positions after nested lookups) | OtShaper::contextRules record loop | fixed 2026-11-03 | added glyphs become match positions |
-| match_backtrack, match_lookahead | OtShaper::applyRules | same (2026-11-03) | context iterator: any mask, ZWJ skipped, ZWNJ as the feature says; lookahead from the last input glyph |
-| ContextFormat1/2/3, ChainContextFormat1/2/3 | OtShaper::context, contextRules, applyRules | fixed 2026-11-03 | null ClassDef offset; input with ligature-component conditions; first rule that matches wins |
-| would_apply | OtShaper::wouldSubstitute, wouldApplyContext | fixed 2026-11-03 | alternate and reverse chaining substitutions apply to one glyph too (only single and multiple did) |
+| matcher_t::may_skip, may_match | OtShaper::skipKind, ignored, isDefaultIgnorable, isHidden; stepIdx | same | SKIP_YES/MAYBE/NO = 2/1/0; ZWNJ ignored in GPOS or in context with auto ZWNJ, ZWJ in context or with auto ZWJ; mask and syllable in may_match |
+| skipping_iterator_t::next, prev | OtShaper::stepIdx, nextIdx, prevIdx | same | a glyph of another syllable does not stop the scan when it may be skipped (MATCH_NO, as in HarfBuzz) |
+| match_input | OtShaper::ligCompatible; gsubSub case 4, applyRules | same | ligature-component conditions (first_lig_id/comp, LIGBASE_MAY_SKIP), for ligatures and for context input alike |
+| ligate_input | OtShaper::gsubSub case 4 ligation | same | lig props as one field (ligId, ligComp, numComps): mark props replace ligature-base props; components_so_far; marks after the last component re-adjusted |
+| apply_lookup (match_positions after nested lookups) | OtShaper::contextRules record loop | same | added glyphs become match positions |
+| match_backtrack, match_lookahead | OtShaper::applyRules | same | context iterator: any mask, ZWJ skipped, ZWNJ as the feature says; lookahead from the last input glyph |
+| ContextFormat1/2/3, ChainContextFormat1/2/3 | OtShaper::context, contextRules, applyRules | same | null ClassDef offset; input with ligature-component conditions; first rule that matches wins |
+| would_apply | OtShaper::wouldSubstitute, wouldApplyContext | same | single, multiple, alternate and reverse chaining substitutions apply to one glyph |
 | hb_ot_layout_lookup_accelerator / digest | OtShaper::firstCoverage | to check | performance only |
 
 ## 2. GSUB and GPOS subtables (OT/Layout/GSUB, OT/Layout/GPOS, hb-ot-layout-common.hh)
 
 | HarfBuzz | Port | Status | Notes |
 |---|---|---|---|
-| SingleSubst 1/2 | gsubSub case 1 | fixed 2026-11-03 | format 2: an index beyond the substitutes is not applied (was read past the table) |
-| MultipleSubst | gsubSub case 2 | fixed 2026-11-03 | an empty sequence deletes the glyph and the next one is shaped (it was skipped); component numbers as lig props (ligComp); class BASE for a ligature's components without GDEF: to check |
-| AlternateSubst | gsubSub case 3 | same (2026-11-03) | feature value 1: the first alternate |
+| SingleSubst 1/2 | gsubSub case 1 | same | format 2: an index beyond the substitutes is not applied |
+| MultipleSubst | gsubSub case 2 | same | an empty sequence deletes the glyph and the next one is shaped; component numbers as lig props (ligComp); class BASE for a ligature's components without GDEF: to check |
+| AlternateSubst | gsubSub case 3 | same | feature value 1: the first alternate |
 | LigatureSubst | gsubSub case 4 | see match_input, ligate_input | |
-| ReverseChainSingleSubst | gsubSub case 8 | fixed 2026-11-03 | not applied from a context lookup (HarfBuzz: no chaining to this type) |
-| SinglePos, PairPos 1/2 | gposSub cases 1, 2; applyValue | fixed 2026-11-03 | SinglePos 2: index beyond the values, PairPos 2: classes beyond the counts are not applied; advance after a pair as HarfBuzz (same result); device tables ignored, as HarfBuzz does without a ppem |
-| CursivePos | gposSub case 3 | fixed 2026-11-03 (right to left) | |
-| MarkBasePos (accept, issue 4124) | gposSub case 4; markBaseIdx, acceptBase | fixed 2026-11-03 | accept() by ligature id and component, not by multiple-substitution sequence |
-| MarkLigPos | gposSub case 5 | same (2026-11-03) | component index from the mark's lig props |
-| MarkMarkPos | gposSub case 6 | fixed 2026-11-03 (same ligature component) | |
-| propagate_attachment_offsets | OtShaper::propagateAttachments | fixed 2026-11-03 (right to left) | |
-| ClassDef 1/2 | OtShaper::classDef | fixed 2026-11-03 (empty and out-of-range ranges) | |
-| Coverage 1/2 | OtShaper::coverage | fixed 2026-11-03 | HarfBuzz's binary search (duplicates, overlaps); format 2: an inverted range covers nothing and ids beyond the font are clamped, instead of rejecting the font |
+| ReverseChainSingleSubst | gsubSub case 8 | same | not applied from a context lookup (HarfBuzz: no chaining to this type) |
+| SinglePos, PairPos 1/2 | gposSub cases 1, 2; applyValue | same | SinglePos 2: index beyond the values, PairPos 2: classes beyond the counts are not applied; advance after a pair as HarfBuzz (same result); device tables ignored, as HarfBuzz does without a ppem |
+| CursivePos | gposSub case 3 | same | right to left |
+| MarkBasePos (accept, issue 4124) | gposSub case 4; markBaseIdx, acceptBase | same | accept() by ligature id and component, not by multiple-substitution sequence |
+| MarkLigPos | gposSub case 5 | same | component index from the mark's lig props |
+| MarkMarkPos | gposSub case 6 | same | same ligature component |
+| propagate_attachment_offsets | OtShaper::propagateAttachments | same | right to left |
+| ClassDef 1/2 | OtShaper::classDef | same | empty and out-of-range ranges |
+| Coverage 1/2 | OtShaper::coverage | same | HarfBuzz's binary search (duplicates, overlaps); format 2: an inverted range covers nothing and ids beyond the font are clamped (the font is not rejected) |
 | FeatureVariations, rvrn | (not ported) | missing | variable fonts are out of scope |
 
 ## 3. Normalization (hb-ot-shape-normalize.cc)
@@ -48,48 +48,48 @@ verification (docs/VERIFY.md).
 | HarfBuzz | Port | Status | Notes |
 |---|---|---|---|
 | decompose_current_character, decompose | OtShaper::hbDecompose | same | |
-| decompose_multi_char_cluster, rounds 1 | OtShaper::decomposeClusters | fixed 2026-11-03 | a character and the marks after it |
-| handle_variation_selector_cluster | OtShaper::applyVariationSequences | same (2026-11-03) | the variation glyph replaces base and selector (clusters merged); otherwise both pass; further selectors pass |
-| reorder round (sort, shaper reorder_marks) | OtShaper::sortMarks; ArabicShaper::reorderMcm, reorderHebrew; Indic normalize | fixed 2026-11-03 | modified combining classes |
-| recompose round | OtShaper::recompose | fixed 2026-11-03 | renumbered classes of Arabic MCM |
-| CGJ unhide | OtShaper::markSkippableCgj | fixed 2026-11-03 | judged before recomposition |
+| decompose_multi_char_cluster, rounds 1 | OtShaper::decomposeClusters | same | a character and the marks after it |
+| handle_variation_selector_cluster | OtShaper::applyVariationSequences | same | the variation glyph replaces base and selector (clusters merged); otherwise both pass; further selectors pass |
+| reorder round (sort, shaper reorder_marks) | OtShaper::sortMarks; ArabicShaper::reorderMcm, reorderHebrew; Indic normalize | same | modified combining classes |
+| recompose round | OtShaper::recompose | same | renumbered classes of Arabic MCM |
+| CGJ unhide | OtShaper::markSkippableCgj | same | judged before recomposition |
 
 ## 4. The shaping pipeline (hb-ot-shape.cc)
 
 | HarfBuzz | Port | Status | Notes |
 |---|---|---|---|
-| hb_form_clusters, hb_set_unicode_props (continuation) | OtShaper::formClusters | same (2026-11-03) | marks, emoji modifiers, regional indicator pairs, ZWJ + Extended_Pictographic, U+FF9E..FF9F, tags |
+| hb_form_clusters, hb_set_unicode_props (continuation) | OtShaper::formClusters | same | marks, emoji modifiers, regional indicator pairs, ZWJ + Extended_Pictographic, U+FF9E..FF9F, tags |
 | hb_ensure_native_direction, final reverse | ArabicShaper::shapeRtl | same | |
 | hb_ot_mirror_chars, rtlm | ArabicShaper::shapeRtl | same | |
-| collect_features (stages, F_MANUAL_JOINERS), hb_set_fractions (stage 1 merged with the first features of the default, Hebrew and Arabic shapers) | OtShaper::shape (applyStage), preShaperStages, setFractions; all shapers | fixed 2026-11-03 | rvrn, required feature, ltra/ltrm and fractions before every shaper's stages (fractions swapped right to left). Default shaper: default shaper rewritten as HarfBuzz: rvrn and the required feature in stage 0, ltra/ltrm, fractions (numr, frac, dnom around U+2044), script then DFLT, dflt, latn; mark/mkmk manual joiners. rand (random alternates) not ported |
-| hb_ot_shape_fallback_spaces | OtShaper::fallbackSpaceAdvance | same (2026-11-03) | em fractions, 4/18 em, figure, punctuation, narrow (half the space) |
-| zero_width_marks (by GDEF late/early), adjust_mark_positioning_when_zeroing | OtShaper::shape, adjustMarksWhenZeroing; ArabicShaper | fixed 2026-11-03 | offsets adjusted only left to right, without GPOS, and without cross-stream kerning in a kern table; per-shaper modes: see the shapers |
-| hb_ot_hide_default_ignorables | OtShaper::hideDefaultIgnorables | same (2026-11-03) | the space glyph, else deleted with clusters merged |
-| hb_set_unicode_props, script guess | OtShaper::firstScriptedChar, scriptOf; Unicode | fixed 2026-11-03 | |
-| hb_ot_layout_table_select_script (script tags, then DFLT, dflt, latn) | OtShaper::pickScriptFeatures; all shapers | fixed 2026-11-03 | the first script the table has, even without features (an empty DFLT was skipped); Khmer, Myanmar and USE had no fallback at all |
-| cmap: find_best_subtable, symbol, font page | OtShaper::readCmap | fixed 2026-11-03 | legacy Arabic font pages |
-| kern table (hb_ot_layout_kern, when GPOS has no kerning) | OtShaper::applyKernTable, kernValue; all shapers | fixed 2026-11-03 | OpenType kern formats 0 and 2, Apple kern format 0; pairs skipping marks, value split between advance and offset; right to left in visual order. Test fonts in tests/fixtures/kern |
-| _hb_ot_shape_fallback_mark_position, recategorize_combining_class (no GPOS) | OtShaper::maybeFallbackMarks, fallbackMarkPosition, positionAroundBase, positionMark, glyphExtents, hbDefaultShaper | fixed 2026-11-03 | marks placed from glyf extents (lsb from hmtx) by recategorized combining classes, per ligature component; only where HarfBuzz uses its default, Arabic or Hebrew shaper (hb_ot_shaper_categorize, 91 scripts checked against its source). CFF fonts: extents from the charstring path as HarfBuzz cff1 (src/Internal/CffExtents.php; seac and arithmetic operators not supported: no extents). |
+| collect_features (stages, F_MANUAL_JOINERS), hb_set_fractions (stage 1 merged with the first features of the default, Hebrew and Arabic shapers) | OtShaper::shape (applyStage), preShaperStages, setFractions; all shapers | same | rvrn, required feature, ltra/ltrm and fractions before every shaper's stages (fractions swapped right to left). Default shaper: default shaper rewritten as HarfBuzz: rvrn and the required feature in stage 0, ltra/ltrm, fractions (numr, frac, dnom around U+2044), script then DFLT, dflt, latn; mark/mkmk manual joiners. rand (random alternates) not ported |
+| hb_ot_shape_fallback_spaces | OtShaper::fallbackSpaceAdvance | same | em fractions, 4/18 em, figure, punctuation, narrow (half the space) |
+| zero_width_marks (by GDEF late/early), adjust_mark_positioning_when_zeroing | OtShaper::shape, adjustMarksWhenZeroing; ArabicShaper | same | offsets adjusted only left to right, without GPOS, and without cross-stream kerning in a kern table; per-shaper modes: see the shapers |
+| hb_ot_hide_default_ignorables | OtShaper::hideDefaultIgnorables | same | the space glyph, else deleted with clusters merged |
+| hb_set_unicode_props, script guess | OtShaper::firstScriptedChar, scriptOf; Unicode | same | |
+| hb_ot_layout_table_select_script (script tags, then DFLT, dflt, latn) | OtShaper::pickScriptFeatures; all shapers | same | the first script the table has, even without features (an empty DFLT too); the same fallback for every shaper, Khmer, Myanmar and USE included |
+| cmap: find_best_subtable, symbol, font page | OtShaper::readCmap | same | legacy Arabic font pages |
+| kern table (hb_ot_layout_kern, when GPOS has no kerning) | OtShaper::applyKernTable, kernValue; all shapers | same | OpenType kern formats 0 and 2, Apple kern format 0; pairs skipping marks, value split between advance and offset; right to left in visual order. Test fonts in tests/fixtures/kern |
+| _hb_ot_shape_fallback_mark_position, recategorize_combining_class (no GPOS) | OtShaper::maybeFallbackMarks, fallbackMarkPosition, positionAroundBase, positionMark, glyphExtents, hbDefaultShaper | same | marks placed from glyf extents (lsb from hmtx) by recategorized combining classes, per ligature component; only where HarfBuzz uses its default, Arabic or Hebrew shaper (hb_ot_shaper_categorize, 91 scripts checked against its source). CFF fonts: extents from the charstring path as HarfBuzz cff1 (src/Internal/CffExtents.php; seac and arithmetic operators not supported: no extents). |
 
 ## 5. Shapers
 
 | HarfBuzz | Port | Status | Notes |
 |---|---|---|---|
-| hb-ot-shaper-arabic.cc, hb-ot-shaper-arabic-fallback.hh | ArabicShaper (arabicFallbackShape, synthesizeArabicFallback) | same (2026-11-03) | fallback shaping ported: lookups synthesized from the presentation forms the font has (data/ArabicFallback.php from HarfBuzz's table), written as subtables after the font data and applied in HarfBuzz's order; Windows-1256 fonts not (off in HarfBuzz's default build) |
-| hb-ot-shaper-hebrew.cc | ArabicShaper | same (2026-11-03) | mark order; compose_hebrew presentation forms when GPOS has no mark feature; gpos_tag: GPOS disabled unless its chosen script is hebr (fixed 2026-11-03: 231 of 300 strings differed with a DFLT-only GPOS) |
-| hb_ot_shaper_categorize: Syriac with a DFLT GSUB script | ArabicShaper (kind dflt) | fixed 2026-11-03 | HarfBuzz's default shaper right to left: no joining, no mark reordering (176 of 300 strings differed) |
-| hb-ot-shaper-indic.cc | IndicShaper | same (2026-11-03) | initial and final reordering, masks per position, features and stages, old spec (fixed: by the GSUB script chosen), long syllables (fixed): line by line as HarfBuzz. Category and position table: all 1,472 code points of the Indic ranges as HarfBuzz (tools/hb-indic-categories.cc dumps HarfBuzz's table). Known difference: Telugu text in a font without Telugu (all .notdef), a matra's advance |
-| hb-ot-shaper-khmer.cc, hb-ot-shaper-myanmar.cc | SeaShaper | same (2026-11-03) | Khmer: masks, coeng + Ra (pref, cfar), pre-base vowels, feature stages and manual joiners; Myanmar: reph, base, positions, sort with cluster merges, left matras reversed. Syllable machines checked by tests only |
-| hb-ot-shaper-use.cc | UseShaper | fixed 2026-11-03 | reorder_syllable_use: repha after the base, pre-base vowels moved only at component 0 of ligatures and multiple substitutions (lig_comp; was ligatures only). Category table and syllable machine checked by tests only |
-| hb_ot_shaper_categorize: the USE list (88 scripts), Indic3 tags | UseShaper::useScript, IndicShaper::shapeIndic3; data/Scripts.php (tools/gen-scripts.py) | fixed 2026-11-24 | was Sinhala, Tibetan and Meetei Mayek only; other USE scripts were shaped with the default shaper, and dev3-style fonts with the Indic shaper |
-| hb-ot-shaper-use.cc: data_create_use / setup_masks_use with an Arabic plan (has_arabic_joining) | UseShaper::joiningActions | fixed 2026-11-24 | Mongolian, N'Ko, Adlam, Mandaic, Manichaean, Psalter Pahlavi, Phags-pa, Hanifi Rohingya, Sogdian, Chorasmian, Old Uyghur: isol/init/medi/fina from the joining types (not by syllable); mongolian_variation_selectors |
-| hb_script_get_horizontal_direction, hb_ot_mirror_chars, rtla/rtlm | UseShaper (right-to-left USE scripts), ArabicShaper::rtlKind 'dflt' (other right-to-left scripts: Thaana, Samaritan, ...) | fixed 2026-11-24 | 36 right-to-left scripts; Old Hungarian, Old Italic, Runic and Tifinagh are left to right (HB_DIRECTION_INVALID) |
-| hb-ot-shaper-hangul.cc | OtShaper::hangulPreprocess, shape ($hangul) | same (2026-11-24) | composition and decomposition of L V T and LV T, tone marks (moved to the syllable start unless zero width; dotted circle), ljmo/vjmo/tjmo, calt off, normalization mode none, no mark zeroing, fallback positioning |
-| zero_mark_widths_by_gdef (adjust_offsets_when_zeroing) | UseShaper, SeaShaper (Myanmar) | fixed 2026-11-24 | early zeroing kept the mark's place only in the default shaper; fonts without GPOS now get x_offset -= x_advance in USE and Myanmar too |
-| hb_synthesize_glyph_classes | OtShaper::initClass | fixed 2026-11-24 | a nonspacing mark that is default-ignorable (Mongolian free variation selectors, CGJ, Khmer inherent vowels) is a base glyph |
-| hb_unicode_funcs_t::is_default_ignorable | OtShaper::isDefaultIgnorable | fixed 2026-11-24 | the Hangul fillers (U+115F, U+1160, U+3164, U+FFA0), U+180F and U+1BCA0..1BCA3 are not hidden |
-| _hb_preprocess_text_vowel_constraints (output_glyph) | IndicShaper::normalize ('u0') | fixed 2026-11-24 | the inserted dotted circle keeps the Unicode properties of the next character (a mark for fonts without GDEF classes) |
-| hb-ot-shaper-thai.cc | OtShaper::thaiPreprocess, thaiPua... | same (2026-11-03) | SARA AM decomposition and reordering with cluster merges; PUA shaping when GSUB has no thai script (by HarfBuzz's Thai tests) |
+| hb-ot-shaper-arabic.cc, hb-ot-shaper-arabic-fallback.hh | ArabicShaper (arabicFallbackShape, synthesizeArabicFallback) | same | fallback shaping ported: lookups synthesized from the presentation forms the font has (data/ArabicFallback.php from HarfBuzz's table), written as subtables after the font data and applied in HarfBuzz's order; Windows-1256 fonts not (off in HarfBuzz's default build) |
+| hb-ot-shaper-hebrew.cc | ArabicShaper | same | mark order; compose_hebrew presentation forms when GPOS has no mark feature; gpos_tag: GPOS disabled unless its chosen script is hebr (a font whose GPOS has only DFLT is shaped without GPOS) |
+| hb_ot_shaper_categorize: Syriac with a DFLT GSUB script | ArabicShaper (kind dflt) | same | HarfBuzz's default shaper right to left: no joining, no mark reordering (176 of 300 strings differed) |
+| hb-ot-shaper-indic.cc | IndicShaper | same | initial and final reordering, masks per position, features and stages, old spec (by the GSUB script chosen), long syllables: line by line as HarfBuzz. Category and position table: all 1,472 code points of the Indic ranges as HarfBuzz (tools/hb-indic-categories.cc dumps HarfBuzz's table). Known difference: Telugu text in a font without Telugu (all .notdef), a matra's advance |
+| hb-ot-shaper-khmer.cc, hb-ot-shaper-myanmar.cc | SeaShaper | same | Khmer: masks, coeng + Ra (pref, cfar), pre-base vowels, feature stages and manual joiners; Myanmar: reph, base, positions, sort with cluster merges, left matras reversed. Syllable machines checked by tests only |
+| hb-ot-shaper-use.cc | UseShaper | same | reorder_syllable_use: repha after the base, pre-base vowels moved only at component 0 of ligatures and multiple substitutions (lig_comp; was ligatures only). Category table and syllable machine checked by tests only |
+| hb_ot_shaper_categorize: the USE list (88 scripts), Indic3 tags | UseShaper::useScript, IndicShaper::shapeIndic3; data/Scripts.php (tools/gen-scripts.py) | same | was Sinhala, Tibetan and Meetei Mayek only; other USE scripts were shaped with the default shaper, and dev3-style fonts with the Indic shaper |
+| hb-ot-shaper-use.cc: data_create_use / setup_masks_use with an Arabic plan (has_arabic_joining) | UseShaper::joiningActions | same | Mongolian, N'Ko, Adlam, Mandaic, Manichaean, Psalter Pahlavi, Phags-pa, Hanifi Rohingya, Sogdian, Chorasmian, Old Uyghur: isol/init/medi/fina from the joining types (not by syllable); mongolian_variation_selectors |
+| hb_script_get_horizontal_direction, hb_ot_mirror_chars, rtla/rtlm | UseShaper (right-to-left USE scripts), ArabicShaper::rtlKind 'dflt' (other right-to-left scripts: Thaana, Samaritan, ...) | same | 36 right-to-left scripts; Old Hungarian, Old Italic, Runic and Tifinagh are left to right (HB_DIRECTION_INVALID) |
+| hb-ot-shaper-hangul.cc | OtShaper::hangulPreprocess, shape ($hangul) | same | composition and decomposition of L V T and LV T, tone marks (moved to the syllable start unless zero width; dotted circle), ljmo/vjmo/tjmo, calt off, normalization mode none, no mark zeroing, fallback positioning |
+| zero_mark_widths_by_gdef (adjust_offsets_when_zeroing) | UseShaper, SeaShaper (Myanmar) | same | early zeroing kept the mark's place only in the default shaper; fonts without GPOS now get x_offset -= x_advance in USE and Myanmar too |
+| hb_synthesize_glyph_classes | OtShaper::initClass | same | a nonspacing mark that is default-ignorable (Mongolian free variation selectors, CGJ, Khmer inherent vowels) is a base glyph |
+| hb_unicode_funcs_t::is_default_ignorable | OtShaper::isDefaultIgnorable | same | the Hangul fillers (U+115F, U+1160, U+3164, U+FFA0), U+180F and U+1BCA0..1BCA3 are not hidden |
+| _hb_preprocess_text_vowel_constraints (output_glyph) | IndicShaper::normalize ('u0') | same | the inserted dotted circle keeps the Unicode properties of the next character (a mark for fonts without GDEF classes) |
+| hb-ot-shaper-thai.cc | OtShaper::thaiPreprocess, thaiPua... | same | SARA AM decomposition and reordering with cluster merges; PUA shaping when GSUB has no thai script (by HarfBuzz's Thai tests) |
 
 <!-- index: generated by tools/harfbuzz/check-map.php --write from the @harfbuzz tags; do not edit -->
 ## Index: HarfBuzz function and port method

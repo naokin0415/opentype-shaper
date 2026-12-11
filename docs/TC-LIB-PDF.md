@@ -4,7 +4,7 @@
 other, without shaping. Its fonts imported as `TrueTypeUnicode` use glyph indices as character codes, so a PDF made with
 it can show any glyph of the font: the glyphs that opentype-shaper chooses and places, for Arabic, Hindi, Thai and the
 other shaped scripts. `glyphRunContent()` in `examples/helpers.php` writes them as PDF content with tc-lib-pdf's public
-API only, tc-lib-pdf as released. Tested with tc-lib-pdf 8.85.1 (tc-lib-pdf-font 4.9.3).
+API only, tc-lib-pdf as released. Tested with tc-lib-pdf 8.90.1 (tc-lib-pdf-font 4.10.2) and 8.85.1 (4.9.3).
 
 `examples/tc-lib-pdf.php` is a complete example (in this repository, not in the library's release):
 
@@ -24,6 +24,11 @@ API only, tc-lib-pdf as released. Tested with tc-lib-pdf 8.85.1 (tc-lib-pdf-font
 
    Convert each font once and keep the converted files (`getFontName()` gives the name to insert); conversion reads
    the whole font.
+
+   tc-lib-pdf-font writes the font's glyph count (`numGlyphs`) in the definition file only for fonts with variation
+   sequences. Without it, `addUsedGlyph()` gives a glyph drawn for other characters (त, and the cluster ता) one code,
+   and the ToUnicode map keeps the characters of its first use. `tcLibFont()` in `examples/helpers.php` converts the
+   font and adds its glyph count (from its `maxp` table) to the definition file when it is not there.
 
 2. **Shape the text** with the same font file:
 

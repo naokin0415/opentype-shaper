@@ -31,7 +31,7 @@ $pdf->page->addContent(glyphRunContent($pdf, glyphRun($shaped, $text), 20, 40, $
 ```
 
 `tcLibFont()`, `glyphRun()` and `glyphRunContent()` are small helpers of the examples (tc-lib-pdf as released, tested
-with tc-lib-pdf 8.85.1), not part of this library. [docs/TC-LIB-PDF.md](docs/TC-LIB-PDF.md) explains each step, and
+with tc-lib-pdf 8.90.1), not part of this library. [docs/TC-LIB-PDF.md](docs/TC-LIB-PDF.md) explains each step, and
 [examples/tc-lib-pdf.php](examples/tc-lib-pdf.php) is the complete example.
 
 **What it is for.** Many writing systems cannot be printed by placing one glyph per character: in Hindi, Thai, Khmer,
@@ -205,8 +205,8 @@ composer install
 composer test
 ```
 `tests/fixtures/*.json` hold texts and HarfBuzz's results for the fonts in `tests/fixtures/fonts` (subsets of Noto and
-Google Fonts, and fonts modified to reach rare code paths; see `tests/fixtures/fonts/FONTS.md`). Fixtures for each fixed
-difference fail on the code before the fix. tests/README.md describes each test and how to add a case.
+Google Fonts, and fonts modified to reach rare code paths; see `tests/fixtures/fonts/FONTS.md`). Fixtures
+cover the paths where a port most easily departs from HarfBuzz. tests/README.md describes each test and how to add a case.
 
 The comparison with HarfBuzz on full fonts is in `tools/` (tools/README.md lists every tool):
 ```

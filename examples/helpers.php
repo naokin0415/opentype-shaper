@@ -40,7 +40,10 @@ function glyphRun(array $shaped, string $text): array
 /**
  * The name of a TrueType font converted for tc-lib-pdf ('TrueTypeUnicode': its character codes are glyph indices,
  * which glyphRunContent() needs), converted into $dir the first time only: tc-lib-pdf refuses to convert a font again,
- * and names it after its file name as below.
+ * and names it after its file name as below. The font's glyph count is added to its definition file when tc-lib-pdf
+ * did not write it (tc-lib-pdf-font writes it only for fonts with variation sequences): tc-lib-pdf numbers from it the
+ * codes it gives a glyph drawn for other characters (a glyph drawn for त and for the cluster ता), and without it gives
+ * such a glyph one code, whose characters in the ToUnicode map are those of its first use.
  */
 function tcLibFont(string $file, string $dir): string
 {
@@ -52,7 +55,27 @@ function tcLibFont(string $file, string $dir): string
     if (!is_file($dir . $name . '.json')) {
         $name = (new \Com\Tecnick\Pdf\Font\Import($file, $dir, 'TrueTypeUnicode', '', 32, 3, 1, false))->getFontName();
     }
+    $definition = (string) file_get_contents($dir . $name . '.json');
+    $glyphs = glyphCount($file);
+    if ($glyphs > 0 && !str_contains($definition, '"numGlyphs":') && str_starts_with($definition, '{')) {
+        file_put_contents($dir . $name . '.json', '{"numGlyphs":' . $glyphs . ',' . substr($definition, 1));
+    }
     return $name;
+}
+
+/** The number of glyphs of a TrueType font (its maxp table); 0 when it cannot be read */
+function glyphCount(string $file): int
+{
+    $data = (string) file_get_contents($file);
+    $tables = strlen($data) >= 12 ? unpack('n', $data, 4)[1] : 0;
+    for ($i = 0; $i < $tables && (28 + (16 * $i)) <= strlen($data); $i++) {
+        $record = 12 + (16 * $i);
+        if (substr($data, $record, 4) === 'maxp') {
+            $offset = unpack('N', $data, $record + 8)[1];
+            return ($offset + 6) <= strlen($data) ? unpack('n', $data, $offset + 4)[1] : 0;
+        }
+    }
+    return 0;
 }
 
 /**
